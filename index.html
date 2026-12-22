@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="nl" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Het portfolio van Amélie Hermans, student Application Development."
+    />
+    <title>Amélie Hermans — Portfolio</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Signika:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tailwind.css?v=21" />
+    <link rel="stylesheet" href="components.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=30" />
+    <link rel="stylesheet" href="skills-flowers.css?v=27" />
+    <link rel="stylesheet" href="ervaring-zijpaneel.css?v=3" />
+    <script defer src="script.js?v=14"></script>
+  </head>
+  <body class="no-js">
+    <script defer src="skills-flowers.js?v=20"></script>
+    <script defer src="contact-card-extra.js?v=10"></script>
+    <script defer src="navigation-active.js"></script>
+    <script defer src="ervaring-zijpaneel.js?v=2"></script>
+    <header class="topbar ds-navigation">
+      <a class="brand" href="#intro" aria-label="Amélie Hermans, naar intro"
+        ><img src="img/logo-transparant.png" alt="" /><span class="brand-name"
+          >Amélie Hermans</span
+        ></a
+      >
+      <button
+        class="menu-toggle max-md:border-0 max-md:bg-transparent"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <img src="img/menu.svg" alt="" />
+      </button>
+      <nav id="main-nav" aria-label="Hoofdnavigatie">
+        <a href="#intro">Intro</a><a href="#projecten">Projecten</a
+        ><a href="#over">Over mij</a><a href="#skills">Skills</a
+        ><a href="#parcours">Educatie &amp; werk</a
+        ><a href="#contact">Contact</a
+        ><a class="nav-cv !rounded-control !border !border-solid !border-brand !bg-brand !px-4 !py-2 !text-on-brand hover:!bg-deep-teal focus-visible:!bg-deep-teal max-md:!mt-2 max-md:!py-3" href="cv.html">Bekijk cv</a>
+      </nav>
+    </header>
+    <main>
+      <!-- Intro -->
+      <section
+        class="opening relative"
+        id="intro"
+        aria-label="Introductie"
+        data-concept="portrait"
+        data-example="mountain"
+      >
+        <div class="opening-stage sticky">
+          <div
+            class="intro-example-layer absolute inset-0 pointer-events-none overflow-hidden"
+            aria-hidden="true"
+          >
+            <div class="intro-mountain absolute inset-0">
+              <img
+                class="w-full h-full object-cover"
+                src="img/contact-landschap-2.png"
+                alt=""
+              />
+            </div>
+          </div>
+          <div class="opening-content pointer-events-none absolute inset-0 z-3 m-0 grid grid-cols-2 grid-rows-[auto_auto_auto] content-center items-center justify-center gap-x-[var(--space-step-6-percent)] p-[var(--space-step-8-percent)] text-left transition-opacity duration-250 ease-[ease] max-md:flex max-md:flex-col max-md:items-start max-md:justify-start max-md:px-[var(--space-step-6-percent)] max-md:pb-12 max-md:pt-16">
+            <p class="hero-pre">Creativiteit in beweging</p>
+            <h1>
+              <span class="intro-first-name">Amélie</span><br /><em>Hermans</em>
+            </h1>
+            <p class="hero-sub">
+              Student Toegepaste Informatica<br /><strong
+                >Application Development</strong
+              >
+            </p>
+            <div class="hero-bottom">
+              <span class="scroll-hint">SCROLL OM TE ONTDEKKEN <b>↓</b></span>
+            </div>
+          </div>
+          <nav class="mountain-wayfinder" aria-label="Ontdek de onderdelen">
+            <a href="#projecten">Projecten</a>
+            <a href="#over">Over mij</a>
+            <a href="#skills">Skills</a>
+            <a href="#parcours">Educatie &amp; werk</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </section>
+      <!-- Projecten -->
+      <section
+        class="about section relative scroll-mt-16 overflow-clip px-6 py-4 md:scroll-mt-18 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
+        id="projecten"
+      >
+        <img
+          class="section-flower flower-poppy"
+          src="img/bloem-klaproos.png"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <div class="section-heading mb-10 md:mb-16 block">
+          <div><h2 class="!mt-6 !mb-0 text-section-title leading-none tracking-tight">Mijn projecten.</h2></div>
+          <p class="m-0 mt-4 text-base leading-relaxed text-text-muted">
+            Projecten, elk met een eigen verhaal. Ontdek hoe ze tot stand kwamen
+            en wat mijn bijdrage was.
+          </p>
+        </div>
+        <div
+          id="project-list"
+          class="project-list mx-auto grid max-w-275 grid-cols-1 gap-6 overflow-visible border-0 pt-2 pb-6 2xl:max-w-362.5 2xl:grid-cols-2"
+          data-ticket-style="portfolio"
+        >
+          <article class="project-row">
+
+            <div class="project-name contents">
+              <img
+                class="project-thumb"
+                src="img/projecten/Feest_op_Tafel_home.png"
+                alt=""
+              />
+              <div class="[grid-area:title] self-end">
+                <h3 class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide">Feest op Tafel</h3>
+                <small class="block text-sm !leading-[var(--leading-1-6)] !font-bold tracking-[var(--tracking-0-04-em)]">Webshop met betaalsysteem · 2026</small>
+              </div>
+            </div>
+            <p class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-[var(--size-step-38-ch)] self-start border-0 text-sm !leading-[var(--leading-1-55)] text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere">
+              Een full-stack webshop voor samen genieten.
+            </p>
+            <a
+              href="feest-op-tafel.html"
+              class="project-button no-underline"
+              data-project-index="0"
+              aria-label="Bekijk project Feest op Tafel"
+            >
+              <span class="ticket-label"
+                >BEKIJK<br />
+                PROJECT</span
+              >
+            </a>
+          </article>
+          <article class="project-row">
+
+            <div class="project-name contents">
+              <img
+                class="project-thumb"
+                src="img/projecten/B&amp;B_home.png"
+                alt=""
+              />
+              <div class="[grid-area:title] self-end">
+                <h3 class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide">Chez Natalie</h3>
+                <small class="block text-sm !leading-[var(--leading-1-6)] !font-bold tracking-[var(--tracking-0-04-em)]"
+                  >Analyse &amp; ontwerp voor een B&amp;B-applicatie ·
+                  2025</small
+                >
+              </div>
+            </div>
+            <p class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-[var(--size-step-38-ch)] self-start border-0 text-sm !leading-[var(--leading-1-55)] text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere">
+              Een doordacht plan voor een gastvrije applicatie.
+            </p>
+            <a
+              href="chez-natalie.html"
+              class="project-button no-underline"
+              data-project-index="1"
+              aria-label="Bekijk project Chez Natalie"
+            >
+              <span class="ticket-label"
+                >BEKIJK<br />
+                PROJECT</span
+              >
+            </a>
+          </article>
+          <article class="project-row">
+
+            <div class="project-name contents">
+              <img
+                class="project-thumb"
+                src="img/projecten/ClubKompas_home.png"
+                alt=""
+              />
+              <div class="[grid-area:title] self-end">
+                <h3 class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide">ClubKompas</h3>
+                <small class="block text-sm !leading-[var(--leading-1-6)] !font-bold tracking-[var(--tracking-0-04-em)]"
+                  >Platform voor sportclubbeheer en communicatie · 2025</small
+                >
+              </div>
+            </div>
+            <p class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-[var(--size-step-38-ch)] self-start border-0 text-sm !leading-[var(--leading-1-55)] text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere">
+              Administratie en communicatie op één plek.
+            </p>
+            <a
+              href="clubkompas.html"
+              class="project-button no-underline"
+              data-project-index="2"
+              aria-label="Bekijk project ClubKompas"
+            >
+              <span class="ticket-label"
+                >BEKIJK<br />
+                PROJECT</span
+              >
+            </a>
+          </article>
+          <article class="project-row">
+
+            <div class="project-name contents">
+              <img
+                class="project-thumb"
+                src="img/projecten/QueryCoach_home.png"
+                alt=""
+              />
+              <div class="[grid-area:title] self-end">
+                <h3 class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide">Query Coach</h3>
+                <small class="block text-sm !leading-[var(--leading-1-6)] !font-bold tracking-[var(--tracking-0-04-em)]">Interactief leerplatform voor SQL · 2025</small>
+              </div>
+            </div>
+            <p class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-[var(--size-step-38-ch)] self-start border-0 text-sm !leading-[var(--leading-1-55)] text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere">
+              Databases leren begrijpen door ze te gebruiken.
+            </p>
+            <a
+              href="query-coach.html"
+              class="project-button no-underline"
+              data-project-index="3"
+              aria-label="Bekijk project Query Coach"
+            >
+              <span class="ticket-label"
+                >BEKIJK<br />
+                PROJECT</span
+              >
+            </a>
+          </article>
+          <article class="project-row">
+
+            <div class="project-name contents">
+              <img
+                class="project-thumb"
+                src="img/projecten/EcoRise_logo.png"
+                alt=""
+              />
+              <div class="[grid-area:title] self-end">
+                <h3 class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide">EcoRise</h3>
+                <small class="block text-sm !leading-[var(--leading-1-6)] !font-bold tracking-[var(--tracking-0-04-em)]">Strategisch bordspel · 2025</small>
+              </div>
+            </div>
+            <p class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-[var(--size-step-38-ch)] self-start border-0 text-sm !leading-[var(--leading-1-55)] text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere">
+              Strategie en duurzaamheid komen samen in een spel.
+            </p>
+            <a
+              href="ecorise.html"
+              class="project-button no-underline"
+              data-project-index="4"
+              aria-label="Bekijk project EcoRise"
+            >
+              <span class="ticket-label"
+                >BEKIJK<br />
+                PROJECT</span
+              >
+            </a>
+          </article>
+        </div>
+      </section>
+      <!-- Over mij -->
+      <section
+        class="about section relative scroll-mt-16 overflow-clip px-6 py-4 md:scroll-mt-18 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
+        id="over"
+      >
+        <img
+          class="section-flower flower-daisy"
+          src="img/bloem-madelief.png"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+        />
+        <div class="section-heading mb-10 md:mb-16 block">
+          <div><h2 class="!mt-6 !mb-0 text-section-title leading-none tracking-tight">Meer dan code alleen</h2></div>
+          <p class="m-0 mt-4 text-base leading-relaxed text-text-muted">Nieuwsgierigheid stopt niet wanneer de laptop dichtgaat.</p>
+        </div>
+        <div
+          class="about-design-preview grid grid-cols-24 gap-6 max-xl:grid-cols-1"
+          data-design="program"
+        >
+          <article
+            class="about-design-card about-design-card-me grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[repeating-linear-gradient(45deg,transparent_0,transparent_var(--size-step-3),color-mix(in_srgb,var(--text)_var(--ratio-step-2-percent),transparent)_calc(var(--spacing)*1))] max-xl:col-auto max-md:grid-cols-1 col-span-10 grid-cols-[minmax(0,var(--ratio-step-38-percent))_minmax(0,1fr)]"
+          >
+            <figure
+              class="m-0 overflow-hidden h-full min-h-0 max-md:w-full max-md:h-auto max-md:aspect-3/2 max-md:aspect-auto"
+            >
+              <img
+                class="block w-full h-full object-cover max-md:h-auto"
+                src="img/portret.jpg"
+                alt="Portret van Amélie"
+                loading="lazy"
+              />
+            </figure>
+            <div class="about-design-copy p-6 max-md:p-4">
+              <span
+                class="about-design-label inline-block border-b-2 border-program-label pb-2 text-xs font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
+                >Even voorstellen</span
+              >
+              <h3 class="!my-2 text-about-title leading-[var(--leading-1-15)]">
+                Hallo, ik ben Amélie.
+              </h3>
+              <p
+                class="m-0 text-sm leading-[var(--leading-1-5)] text-text-muted"
+              >
+                Ik ben geboren in 2006 en studeer Toegepaste Informatica, met
+                als specialisatie Application Development. Ik combineer graag
+                creativiteit en technologie en hou ervan om nieuwe dingen te
+                leren en mezelf uit te dagen.
+              </p>
+            </div>
+          </article>
+          <article
+            class="about-design-card about-design-card-it grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[repeating-linear-gradient(45deg,transparent_0,transparent_var(--size-step-3),color-mix(in_srgb,var(--text)_var(--ratio-step-2-percent),transparent)_calc(var(--spacing)*1))] max-xl:col-auto max-md:grid-cols-1 col-span-14 grid-cols-[minmax(0,var(--ratio-step-48-percent))_minmax(0,1fr)] max-xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--ratio-step-48-percent))]"
+          >
+            <figure
+              class="m-0 overflow-hidden h-full min-h-0 max-md:w-full max-md:h-auto max-md:aspect-3/2 min-w-0 max-xl:order-2 max-md:order-0 max-md:justify-self-end"
+            >
+              <img
+                class="block w-full h-full object-cover"
+                src="img/computer.jpg"
+                alt="Amélie als kind aan de computer"
+                loading="lazy"
+              />
+            </figure>
+            <div class="about-design-copy p-6 max-md:p-4">
+              <span
+                class="about-design-label inline-block border-b-2 border-program-label pb-2 text-xs font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
+                >Waarom IT?</span
+              >
+              <h3 class="!my-2 text-about-title leading-[var(--leading-1-15)]">
+                Waarom ik voor IT koos.
+              </h3>
+              <p
+                class="m-0 text-sm leading-[var(--leading-1-5)] text-text-muted"
+              >
+                Bij CoderDojo maakte ik al vroeg kennis met programmeren.
+                Tijdens mijn middelbare opleiding Accountancy &amp; IT ontdekte
+                ik met C# hoe graag ik programmeer. Technologie laat me
+                creatieve oplossingen bedenken en ideeën tot leven brengen.
+              </p>
+            </div>
+          </article>
+          <article
+            class="about-design-card about-design-card-circus grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[repeating-linear-gradient(45deg,transparent_0,transparent_var(--size-step-3),color-mix(in_srgb,var(--text)_var(--ratio-step-2-percent),transparent)_calc(var(--spacing)*1))] max-xl:col-auto max-md:grid-cols-1 col-span-15 grid-cols-[minmax(0,var(--ratio-step-38-percent))_minmax(0,1fr)]"
+          >
+            <figure
+              class="m-0 overflow-hidden h-full min-h-0 max-md:w-full max-md:h-auto max-md:aspect-3/2 max-md:aspect-4/3"
+            >
+              <img
+                class="block w-full h-full object-cover"
+                src="img/circus.jpg"
+                alt="Amélie op de eenwieler"
+                loading="lazy"
+              />
+            </figure>
+            <div class="about-design-copy p-6 max-md:p-4">
+              <span
+                class="about-design-label inline-block border-b-2 border-program-label pb-2 text-xs font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
+                >Circus</span
+              >
+              <h3 class="!my-2 text-about-title leading-[var(--leading-1-15)]">
+                Balans, lef en plezier.
+              </h3>
+              <p
+                class="m-0 text-sm leading-[var(--leading-1-5)] text-text-muted"
+              >
+                Ik doe al circus sinds 2013. Mijn grootste passie ligt bij het
+                eenwieleren: ik volg momenteel les voor gevorderden en speel
+                eenwielerbasket. Sinds dit schooljaar geef ik zelf ook
+                eenwielerles aan beginners, wat ik ontzettend leuk vind om te
+                doen. Het is geweldig om mijn passie te delen, maar ik haal
+                minstens evenveel voldoening uit het helpen van anderen en het
+                zien hoe zij iets nieuws onder de knie krijgen. Circus
+                combineert creativiteit, balans en doorzettingsvermogen, en ik
+                geniet ervan om zelf nieuwe dingen te blijven leren en mijn
+                grenzen te verleggen.
+              </p>
+            </div>
+          </article>
+          <article
+            class="about-design-card about-design-card-hiking grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[repeating-linear-gradient(45deg,transparent_0,transparent_var(--size-step-3),color-mix(in_srgb,var(--text)_var(--ratio-step-2-percent),transparent)_calc(var(--spacing)*1))] max-xl:col-auto max-md:grid-cols-1 col-span-9 grid-cols-[minmax(0,var(--ratio-step-48-percent))_minmax(0,1fr)] max-xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--ratio-step-48-percent))]"
+          >
+            <figure
+              class="m-0 overflow-hidden h-full min-h-0 max-md:w-full max-md:h-auto max-md:aspect-3/2 min-w-0 max-xl:order-2 max-md:order-0 max-md:justify-self-end"
+            >
+              <img
+                class="block w-full h-full object-cover object-right"
+                src="img/wandelen.jpg"
+                alt="Amélie tijdens een wandeling in de bergen"
+                loading="lazy"
+              />
+            </figure>
+            <div class="about-design-copy p-6 max-md:p-4">
+              <span
+                class="about-design-label inline-block border-b-2 border-program-label pb-2 text-xs font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
+                >Wandelen</span
+              >
+              <h3 class="!my-2 text-about-title leading-[var(--leading-1-15)]">
+                Graag op pad.
+              </h3>
+              <p
+                class="m-0 text-sm leading-[var(--leading-1-5)] text-text-muted"
+              >
+                Ik wandel graag in de natuur en in de bergen. Zo blijf ik
+                actief, ontdek ik nieuwe plekken en kan ik ontspannen. Ik
+                probeer graag nieuwe routes en zoek af en toe extra uitdaging.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Skills -->
+      <section
+        class="skills section relative scroll-mt-16 px-6 py-4 md:scroll-mt-18 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
+        id="skills"
+      >
+        <img
+          class="section-flower flower-lavender flower-left"
+          src="img/bloem-lavendel.png"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+        />
+        <div class="section-heading mb-10 md:mb-16 md:flex md:items-end md:justify-between md:gap-12">
+          <div><h2 class="!mt-6 !mb-0 text-section-title leading-none tracking-tight">Wat ik meebreng.</h2></div>
+          <p class="m-0 mt-6 text-base leading-relaxed text-text-muted md:mt-0 md:mb-2 md:max-w-96">Een verzameling bouwstenen voor ideeën die werken.</p>
+        </div>
+        <div
+          class="skills-flowers relative overflow-visible max-md:pb-6 [&[hidden]]:hidden"
+        >
+          <p class="flowers-intro relative z-1 m-0 mb-6 text-text">
+            Kies een categorie en ontdek waar ik mijn vaardigheden gebruik.
+          </p>
+          <div
+            class="flowers-categories relative z-1 mb-8 flex flowers-category-width flex-wrap gap-2 max-md:w-full"
+            role="group"
+            aria-label="Kies een categorie"
+          >
+            <button
+              type="button"
+              class="ds-category-button"
+              data-flower-category="0"
+              aria-pressed="true"
+            >
+              Technologieën
+            </button>
+            <button
+              type="button"
+              class="ds-category-button"
+              data-flower-category="1"
+              aria-pressed="false"
+            >
+              Tools
+            </button>
+            <button
+              type="button"
+              class="ds-category-button"
+              data-flower-category="2"
+              aria-pressed="false"
+            >
+              Persoonlijke vaardigheden
+            </button>
+          </div>
+          <div
+            class="flowers-layout relative z-1 grid flowers-layout-grid items-start gap-8 pb-6 max-md:grid-cols-1 max-md:gap-6"
+          >
+            <div
+              class="flowers-items flex flex-wrap content-start gap-3"
+              aria-label="Technologieën"
+            ></div>
+            <div
+              class="flowers-detail relative min-h-30 -mt-14 px-8 pt-8 pb-28 border border-solid border-border rounded-2xl bg-surface text-text shadow-[0_calc(var(--spacing)*1)_calc(var(--spacing)*3)_var(--color-text-opacity-8-6)] after:content-[''] after:absolute after:-right-3 after:-bottom-2 after:w-36 after:h-28 after:bg-[url('img/bloemenhoek-intro.png')] after:bg-right-bottom after:bg-contain after:bg-no-repeat after:pointer-events-none [&_strong]:text-xl [&_strong]:text-brand [&_p]:m-0 [&_p]:!mt-2 [&_p]:leading-[var(--leading-1-6)] max-md:hidden"
+              aria-live="polite"
+            >
+              Kies een vaardigheid om meer te lezen.
+            </div>
+          </div>
+          <noscript
+            ><div class="skills-fallback [&_dl]:mb-6 [&_dt]:mt-4 [&_dt]:font-bold [&_dd]:ml-0">
+              <h3>Technologieën</h3>
+              <dl>
+                <dt>PHP</dt>
+                <dd>
+                  Gebruikt voor Feest op Tafel en ClubKompas, onder meer voor de
+                  serverkant van de toepassingen.
+                </dd>
+                <dt>Laravel</dt>
+                <dd>
+                  Gebruikt voor ClubKompas, het platform dat ik individueel
+                  ontwikkelde.
+                </dd>
+                <dt>Livewire</dt>
+                <dd>Gebruikt voor interactieve componenten in ClubKompas.</dd>
+                <dt>JavaScript</dt>
+                <dd>
+                  Gebruikt voor interacties in Feest op Tafel, ClubKompas, Query
+                  Coach en EcoRise.
+                </dd>
+                <dt>HTML</dt>
+                <dd>Gebruikt voor de opbouw van Query Coach en EcoRise.</dd>
+                <dt>CSS</dt>
+                <dd>Gebruikt voor de vormgeving van Query Coach en EcoRise.</dd>
+                <dt>Tailwind CSS</dt>
+                <dd>
+                  Gebruikt voor de vormgeving van ClubKompas en Feest op Tafel.
+                </dd>
+                <dt>SQL</dt>
+                <dd>
+                  Gebruikt voor de database en oefeningen van Query Coach.
+                </dd>
+                <dt>MySQL</dt>
+                <dd>Gebruikt als database bij Feest op Tafel en ClubKompas.</dd>
+              </dl>
+              <h3>Tools</h3>
+              <dl>
+                <dt>Git</dt>
+                <dd>
+                  Gebruikt voor versiebeheer bij verschillende projecten,
+                  waaronder Feest op Tafel, Query Coach en EcoRise.
+                </dd>
+                <dt>Figma</dt>
+                <dd>
+                  Gebruikt voor het interactieve prototype van Chez Natalie.
+                </dd>
+                <dt>Jira</dt>
+                <dd>Gebruikt als projecttool bij Feest op Tafel.</dd>
+                <dt>Clockify</dt>
+                <dd>Gebruikt tijdens Feest op Tafel en Chez Natalie.</dd>
+                <dt>StarUML</dt>
+                <dd>Gebruikt voor de UML-modellen van Chez Natalie.</dd>
+                <dt>Neon Database</dt>
+                <dd>Gebruikt als databasetool bij Query Coach.</dd>
+                <dt>Adobe Illustrator</dt>
+                <dd>Gebruikt tijdens het uitwerken van Query Coach.</dd>
+                <dt>VS Code</dt>
+                <dd>Gebruikt bij de ontwikkeling van EcoRise.</dd>
+                <dt>Stripe</dt>
+                <dd>Gebruikt voor betalingen bij Feest op Tafel.</dd>
+              </dl>
+              <h3>Persoonlijke vaardigheden</h3>
+              <dl>
+                <dt>Creativiteit</dt>
+                <dd>
+                  Ik combineer creativiteit en technologie bij het bedenken en
+                  uitwerken van ideeën.
+                </dd>
+                <dt>Samenwerken</dt>
+                <dd>
+                  Ik werkte in teamverband aan onder meer Feest op Tafel, Chez
+                  Natalie, Query Coach en EcoRise.
+                </dd>
+                <dt>Doorzettingsvermogen</dt>
+                <dd>
+                  Circus helpt me oefenen, volhouden en mijn grenzen stap voor
+                  stap verleggen.
+                </dd>
+                <dt>Nieuwsgierigheid</dt>
+                <dd>
+                  Ik leer graag nieuwe dingen, zowel tijdens mijn opleiding als
+                  daarbuiten.
+                </dd>
+                <dt>Nieuwe uitdagingen aangaan</dt>
+                <dd>
+                  Ik zoek graag uitdagingen, van programmeren tot eenwieleren en
+                  nieuwe wandelroutes.
+                </dd>
+              </dl>
+            </div></noscript
+          >
+          <template data-flower-template="0" data-name="Technologieën">
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="PHP"
+              data-description="Gebruikt voor Feest op Tafel en ClubKompas, onder meer voor de serverkant van de toepassingen."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/php"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>P</span></span
+              ><span>PHP</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Laravel"
+              data-description="Gebruikt voor ClubKompas, het platform dat ik individueel ontwikkelde."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/laravel"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>L</span></span
+              ><span>Laravel</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Livewire"
+              data-description="Gebruikt voor interactieve componenten in ClubKompas."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img src="img/livewire.png" alt="" /></span
+              ><span>Livewire</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="JavaScript"
+              data-description="Gebruikt voor interacties in Feest op Tafel, ClubKompas, Query Coach en EcoRise."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/javascript"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>J</span></span
+              ><span>JavaScript</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="HTML"
+              data-description="Gebruikt voor de opbouw van Query Coach en EcoRise."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/html5"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>H</span></span
+              ><span>HTML</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="CSS"
+              data-description="Gebruikt voor de vormgeving van Query Coach en EcoRise."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/css"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>C</span></span
+              ><span>CSS</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Tailwind CSS"
+              data-description="Gebruikt voor de vormgeving van ClubKompas en Feest op Tafel."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/tailwindcss"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>TC</span></span
+              ><span>Tailwind CSS</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="SQL"
+              data-description="Gebruikt voor de database en oefeningen van Query Coach."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/postgresql"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>S</span></span
+              ><span>SQL</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="MySQL"
+              data-description="Gebruikt als database bij Feest op Tafel en ClubKompas."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/mysql"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>M</span></span
+              ><span>MySQL</span>
+            </button>
+          </template>
+          <template data-flower-template="1" data-name="Tools">
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Git"
+              data-description="Gebruikt voor versiebeheer bij verschillende projecten, waaronder Feest op Tafel, Query Coach en EcoRise."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/git"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>G</span></span
+              ><span>Git</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Figma"
+              data-description="Gebruikt voor het interactieve prototype van Chez Natalie."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/figma"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>F</span></span
+              ><span>Figma</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Jira"
+              data-description="Gebruikt als projecttool bij Feest op Tafel."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/jira"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>J</span></span
+              ><span>Jira</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Clockify"
+              data-description="Gebruikt tijdens Feest op Tafel en Chez Natalie."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/clockify"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>C</span></span
+              ><span>Clockify</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="StarUML"
+              data-description="Gebruikt voor de UML-modellen van Chez Natalie."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img src="img/staruml.png" alt="" /></span
+              ><span>StarUML</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Neon Database"
+              data-description="Gebruikt als databasetool bij Query Coach."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/neon"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>ND</span></span
+              ><span>Neon Database</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Adobe Illustrator"
+              data-description="Gebruikt tijdens het uitwerken van Query Coach."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img src="img/adobe-illustrator.png" alt="" /></span
+              ><span>Adobe Illustrator</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="VS Code"
+              data-description="Gebruikt bij de ontwikkeling van EcoRise."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img src="img/vs-code.png" alt="" /></span
+              ><span>VS Code</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Stripe"
+              data-description="Gebruikt voor betalingen bij Feest op Tafel."
+              aria-pressed="false"
+            >
+              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+                ><img
+                  src="https://cdn.simpleicons.org/stripe"
+                  alt=""
+                  onerror="
+                    this.hidden = true;
+                    this.nextElementSibling.hidden = false;
+                  "
+                /><span hidden>S</span></span
+              ><span>Stripe</span>
+            </button>
+          </template>
+          <template
+            data-flower-template="2"
+            data-name="Persoonlijke vaardigheden"
+          >
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Creativiteit"
+              data-description="Ik combineer creativiteit en technologie bij het bedenken en uitwerken van ideeën."
+              aria-pressed="false"
+            >
+              <span>Creativiteit</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Samenwerken"
+              data-description="Ik werkte in teamverband aan onder meer Feest op Tafel, Chez Natalie, Query Coach en EcoRise."
+              aria-pressed="false"
+            >
+              <span>Samenwerken</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Doorzettingsvermogen"
+              data-description="Circus helpt me oefenen, volhouden en mijn grenzen stap voor stap verleggen."
+              aria-pressed="false"
+            >
+              <span>Doorzettingsvermogen</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Nieuwsgierigheid"
+              data-description="Ik leer graag nieuwe dingen, zowel tijdens mijn opleiding als daarbuiten."
+              aria-pressed="false"
+            >
+              <span>Nieuwsgierigheid</span>
+            </button>
+            <button
+              type="button"
+              class="flower-skill ds-skill-button"
+              data-flower-item="Nieuwe uitdagingen aangaan"
+              data-description="Ik zoek graag uitdagingen, van programmeren tot eenwieleren en nieuwe wandelroutes."
+              aria-pressed="false"
+            >
+              <span>Nieuwe uitdagingen aangaan</span>
+            </button>
+          </template>
+        </div>
+      </section>
+      <!-- Parcours -->
+      <section
+        class="timeline-section section relative scroll-mt-16 px-6 py-4 md:scroll-mt-18 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
+        id="parcours"
+      >
+        <img
+          class="section-flower flower-daisy"
+          src="img/bloem-madelief.png"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+        />
+        <div class="section-heading mb-10 md:mb-16 md:flex md:items-end md:justify-between md:gap-12">
+          <div><h2 class="!mt-6 !mb-0 text-section-title leading-none tracking-tight">De weg hiernaartoe.</h2></div>
+        </div>
+        <div
+          class="parcours-switch flex gap-3 mb-12 max-md:mb-8"
+          role="group"
+          aria-label="Kies opleiding of ervaring"
+        >
+          <button
+            type="button"
+            class="px-6 py-3 border border-solid border-border rounded-full bg-transparent text-text !font-bold !text-sm aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand"
+            data-parcours="education"
+            aria-pressed="true"
+          >
+            Opleiding
+          </button>
+          <button
+            type="button"
+            class="px-6 py-3 border border-solid border-border rounded-full bg-transparent text-text !font-bold !text-sm aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-on-brand"
+            data-parcours="experience"
+            aria-pressed="false"
+          >
+            Ervaring
+          </button>
+        </div>
+        <div
+          class="timeline relative pl-[var(--space-timeline-indent)] [--timeline-indent:var(--space-timeline-indent)] max-md:pl-[var(--space-timeline-indent-compact)] max-md:[--timeline-indent:var(--space-timeline-indent-compact)]"
+        >
+          <div
+            class="timeline-line absolute left-0 top-2.5 bottom-0 w-0.5 bg-border"
+          >
+            <div
+              class="timeline-progress w-full h-[calc(var(--progress,0)*var(--ratio-step-100-percent))] bg-accent"
+            ></div>
+          </div>
+          <article
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-16 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-[var(--leading-1-7)] [&_p]:text-text-muted"
+          >
+            <span
+              class="timeline-dot absolute left-[calc(var(--size-step-1)-var(--timeline-indent))] top-1.25 size-3.5 -translate-x-1/2 border-2 border-solid border-accent bg-[var(--bg)] rounded-full"
+            ></span>
+            <div
+              class="timeline-date text-[length:var(--font-size-timeline-date)] tracking-widest text-accent font-bold lg:col-1"
+            >
+              2024 — 2027
+            </div>
+            <div class="lg:col-1">
+              <span class="small-label text-sm leading-[normal] font-bold tracking-[var(--tracking-0-18-em)]">OPLEIDING</span>
+              <h3
+                class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
+              >
+                Toegepaste Informatica
+              </h3>
+              <p>Thomas More, Geel · Specialisatie Application Development</p>
+            </div>
+          </article>
+          <article
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-16 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-[var(--leading-1-7)] [&_p]:text-text-muted"
+          >
+            <span
+              class="timeline-dot absolute left-[calc(var(--size-step-1)-var(--timeline-indent))] top-1.25 size-3.5 -translate-x-1/2 border-2 border-solid border-accent bg-[var(--bg)] rounded-full"
+            ></span>
+            <div
+              class="timeline-date text-[length:var(--font-size-timeline-date)] tracking-widest text-accent font-bold lg:col-1"
+            >
+              4–14 AUG &amp; 1–12 SEP 2025
+            </div>
+            <div class="lg:col-1">
+              <span class="small-label text-sm leading-[normal] font-bold tracking-[var(--tracking-0-18-em)]">STAD HERENTALS · STUDENTENJOB</span>
+              <h3
+                class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
+              >
+                Administratief medewerker
+              </h3>
+              <details class="text-sm">
+                <summary
+                  class="cursor-pointer underline underline-offset-4 font-bold text-brand"
+                >
+                  Lees meer
+                </summary>
+                <div class="experience-extra">
+                  <p>
+                    Bij de jeugddienst hielp ik met de voorbereiding van kampen,
+                    De Sjallekes en NoMo: administratie, documenten afdrukken en
+                    materiaal klaarzetten. Bij burgerzaken digitaliseerde en
+                    ordende ik documenten, waaronder huisnummeringen,
+                    nationaliteitsdossiers en archieven van de begraafplaats.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </article>
+          <article
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-16 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-[var(--leading-1-7)] [&_p]:text-text-muted"
+          >
+            <span
+              class="timeline-dot absolute left-[calc(var(--size-step-1)-var(--timeline-indent))] top-1.25 size-3.5 -translate-x-1/2 border-2 border-solid border-accent bg-[var(--bg)] rounded-full"
+            ></span>
+            <div
+              class="timeline-date text-[length:var(--font-size-timeline-date)] tracking-widest text-accent font-bold lg:col-1"
+            >
+              1–31 AUG 2024
+            </div>
+            <div class="lg:col-1">
+              <span class="small-label text-sm leading-[normal] font-bold tracking-[var(--tracking-0-18-em)]">STAD HERENTALS · STUDENTENJOB</span>
+              <h3
+                class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
+              >
+                Boekhouder &amp; onthaalmedewerker
+              </h3>
+              <details class="text-sm">
+                <summary
+                  class="cursor-pointer underline underline-offset-4 font-bold text-brand"
+                >
+                  Lees meer
+                </summary>
+                <div class="experience-extra">
+                  <p>
+                    Ik werkte halftijds als boekhouder en hielp klanten aan het
+                    onthaal. Ik leverde identiteitskaarten, rijbewijzen en
+                    paspoorten af, registreerde adreswijzigingen en bemande de
+                    telefooncentrale.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </article>
+          <article
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-16 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-[var(--leading-1-7)] [&_p]:text-text-muted"
+          >
+            <span
+              class="timeline-dot absolute left-[calc(var(--size-step-1)-var(--timeline-indent))] top-1.25 size-3.5 -translate-x-1/2 border-2 border-solid border-accent bg-[var(--bg)] rounded-full"
+            ></span>
+            <div
+              class="timeline-date text-[length:var(--font-size-timeline-date)] tracking-widest text-accent font-bold lg:col-1"
+            >
+              18 JUL–5 AUG 2022 &amp; 17 JUL–4 AUG 2023
+            </div>
+            <div class="lg:col-1">
+              <span class="small-label text-sm leading-[normal] font-bold tracking-[var(--tracking-0-18-em)]">STAD HERENTALS · STUDENTENJOB</span>
+              <h3
+                class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
+              >
+                Boekhouder
+              </h3>
+              <details class="text-sm">
+                <summary
+                  class="cursor-pointer underline underline-offset-4 font-bold text-brand"
+                >
+                  Lees meer
+                </summary>
+                <div class="experience-extra">
+                  <p>
+                    Ik boekte inkomende en uitgaande facturen, keek rappels van
+                    parkeerboetes na en verstuurde ze, hield het kasboek van het
+                    Netepark bij en telde en sorteerde geld.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </article>
+          <article
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-16 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-[var(--leading-1-7)] [&_p]:text-text-muted"
+          >
+            <span
+              class="timeline-dot absolute left-[calc(var(--size-step-1)-var(--timeline-indent))] top-1.25 size-3.5 -translate-x-1/2 border-2 border-solid border-accent bg-[var(--bg)] rounded-full"
+            ></span>
+            <div
+              class="timeline-date text-[length:var(--font-size-timeline-date)] tracking-widest text-accent font-bold lg:col-1"
+            >
+              2018 — 2024
+            </div>
+            <div class="lg:col-1">
+              <span class="small-label text-sm leading-[normal] font-bold tracking-[var(--tracking-0-18-em)]">OPLEIDING</span>
+              <h3
+                class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
+              >
+                Accountancy &amp; IT
+              </h3>
+              <p>KOsh23 campus ELT, Herentals</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Contact -->
+      <section
+        id="contact"
+        class="relative scroll-mt-18 px-6 pt-4 pb-0 text-center text-text max-md:scroll-mt-16 md:px-12 md:pt-6 lg:px-20 xl:px-28 2xl:px-36"
+      >
+        <div class="mx-auto w-full">
+          <div
+            class="relative isolate flex min-h-144 items-start justify-center overflow-hidden rounded-2xl bg-pale-mist"
+          >
+            <!-- Achtergrondafbeelding -->
+            <img
+              src="img/contact-landschap-2.png"
+              alt=""
+              class="absolute inset-0 -z-20 h-full w-full scale-102 object-cover contact-landscape-image"
+            />
+
+            <!-- Gradient over de afbeelding -->
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 -z-10 contact-landscape-overlay"
+            ></div>
+
+            <!-- Inhoud -->
+            <div
+              class="w-full max-w-4xl px-2 pb-32 pt-8 text-center sm:px-6 md:px-8 md:pb-30 md:pt-14"
+            >
+              <p
+                class="text-contact-kicker font-bold leading-[var(--leading-1-75)] tracking-[var(--tracking-contact-kicker)] text-brand"
+              >
+                EEN NIEUW AVONTUUR BEGINT HIER
+              </p>
+
+              <h2
+                class="mb-6 mt-4 font-display text-contact-heading font-normal leading-none tracking-[var(--tracking-neg-0-05-em)] contact-heading-shadow md:text-contact-heading-wide"
+              >
+                Een idee, een kans<br />
+                of gewoon
+                <em class="font-normal italic text-brand"> hallo? </em>
+              </h2>
+
+              <p class="leading-[var(--leading-1-75)] text-dark-border">
+                Ik maak graag kennis met je.
+              </p>
+
+              <!-- Directe contactgegevens -->
+              <div
+                class="mx-auto my-4 flex flex-col flex-wrap items-center justify-center gap-2 md:mb-4 md:mt-6 md:flex-row [&>a]:inline-flex [&>button]:inline-flex [&>a]:max-w-full [&>button]:max-w-full [&>a]:items-center [&>button]:items-center [&>a]:justify-center [&>button]:justify-center [&>a]:gap-2 [&>button]:gap-2 [&>a]:rounded-xl [&>button]:rounded-xl [&>a]:border [&>button]:border [&>a]:border-border [&>button]:border-border [&>a]:bg-contact-surface [&>button]:bg-contact-surface [&>a]:px-4 [&>button]:px-4 [&>a]:py-3 [&>button]:py-3 [&>a]:text-contact-control [&>button]:text-contact-control md:[&>a]:text-sm md:[&>button]:text-sm [&>a]:no-underline [&_img]:size-5 [&_img]:shrink-0 [&>a:hover]:bg-[var(--color-surface)] [&>button:hover]:bg-[var(--color-surface)] [&>a]:transition-all [&>button]:transition-all [&>a]:duration-200 [&>button]:duration-200 [&>a:hover]:-translate-y-1 [&>button:hover]:-translate-y-1 motion-reduce:[&>a]:transform-none motion-reduce:[&>button]:transform-none"
+              >
+                <a
+                  href="mailto:amelie.hermans6@gmail.com"
+                  class="min-w-0 max-sm:!px-2 max-sm:!text-sm"
+                >
+                  <img src="img/heroicons-envelope-solid.svg" alt="" />
+                  <span class="min-w-0 break-all"
+                    >amelie.hermans6@gmail.com</span
+                  >
+                </a>
+
+                <button
+                  type="button"
+                  class="contact-phone-trigger cursor-pointer"
+                  aria-label="Kopieer telefoonnummer +32 468 59 01 55"
+                >
+                  <img src="img/heroicons-phone-solid.svg" alt="" />
+                  <span>+32 468 59 01 55</span>
+                </button>
+              </div>
+
+              <noscript
+                ><p>
+                  Telefoon: <a href="tel:+32468590155">+32 468 59 01 55</a>
+                </p></noscript
+              >
+              <!-- Sociale media -->
+              <div
+                aria-label="Contactmogelijkheden"
+                class="mx-auto flex flex-wrap justify-center gap-3 [&_a]:inline-flex [&_a]:size-12 [&_a]:items-center [&_a]:justify-center [&_a]:rounded-xl [&_a]:border [&_a]:border-text-opacity-25-1 [&_a]:bg-contact-surface [&_a]:text-text [&_a]:transition-all [&_a]:duration-200 [&_a:hover]:-translate-y-1 [&_a:hover]:bg-[var(--color-surface)] [&_a:focus-visible]:-translate-y-1 [&_a:focus-visible]:bg-[var(--color-surface)] motion-reduce:[&_a]:transition-none motion-reduce:[&_a]:transform-none [&_img]:size-6"
+              >
+                <!-- LinkedIn -->
+                <a
+                  href="https://www.linkedin.com/in/amelie-hermans/"
+                  aria-label="LinkedIn bekijken (opent in een nieuw tabblad)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src="img/linkedin-contact.svg" alt="" />
+                </a>
+
+                <!-- Instagram -->
+                <a
+                  href="https://www.instagram.com/amelie_hermans/"
+                  aria-label="Instagram bekijken (opent in een nieuw tabblad)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src="img/instagram-contact.svg" alt="" />
+                </a>
+
+                <!-- GitHub -->
+                <a
+                  href="https://github.com/AmelieHermans"
+                  aria-label="GitHub bekijken (opent in een nieuw tabblad)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src="img/github-contact.svg" alt="" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer
+        class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 text-xs font-bold tracking-widest md:flex-nowrap md:gap-0 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
+      >
+        <span>AMÉLIE HERMANS</span
+        ><span class="text-right">BEDANKT VOOR JE BEZOEK</span>
+      </footer>
+    </main>
+    <!-- Dialog voor uitleg over vaardigheden -->
+    <dialog class="flower-dialog !fixed overflow-auto !max-w-[min(var(--size-step-400),calc(var(--size-step-100-vw)-calc(var(--spacing)*12)))] !max-h-[calc(var(--size-step-100-dvh)-calc(var(--spacing)*12))] !rounded-2xl !border-0 !pt-12 !pr-22 !pb-8 !pl-8 !text-text shadow-[0_calc(var(--spacing)*4)_calc(var(--spacing)*10)_var(--color-text-opacity-25-1)]" aria-labelledby="flower-dialog-title">
+      <button
+        type="button"
+        class="flower-dialog-close absolute top-2 right-3 size-10 rounded-full border-0 bg-transparent text-text !text-[length:var(--font-size-28)]"
+        aria-label="Sluit uitleg"
+      >
+        ×
+      </button>
+      <h3 id="flower-dialog-title" class="relative !mt-0 !mr-10 !mb-2 !ml-0 !text-2xl !leading-[normal]"></h3>
+      <p class="relative m-0 leading-[var(--leading-1-6)]"></p>
+    </dialog>
+    <!-- Dialog voor uitleg over telefoonnummer -->
+    <span class="sr-only contact-phone-announcement" role="status" aria-live="polite"></span>
+    <div class="contact-phone-status" hidden>
+      <div class="contact-phone-content min-w-0">
+        <span class="contact-phone-message"></span>
+        <input class="contact-phone-fallback" aria-label="Telefoonnummer om zelf te kopiëren" value="+32 468 59 01 55" readonly hidden />
+      </div>
+      <button
+        type="button"
+        class="contact-phone-dismiss"
+        aria-label="Sluit melding"
+      >
+        ×
+      </button>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Bekijk en download het cv van Amélie Hermans." />
+    <title>Mijn cv — Amélie Hermans</title>
+    <link rel="icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Signika:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="tailwind.css?v=21" />
+    <link rel="stylesheet" href="components.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=30" />
+  </head>
+  <body>
+    <header class="topbar ds-navigation">
+      <a class="brand" href="index.html#intro" aria-label="Amélie Hermans, naar intro"><img src="img/logo-transparant.png" alt="" /><span class="brand-name">Amélie Hermans</span></a>
+      <nav aria-label="Navigatie"><a href="index.html#intro">Terug naar portfolio</a></nav>
+    </header>
+    <main class="cv-page mx-auto w-(--width-cv-content) max-w-300 pb-16 pt-24 md:pt-(--spacing-cv-page-top)">
+      <div class="cv-layout grid grid-cols-1 items-start gap-8 lg:grid-cols-(--grid-template-columns-cv) lg:gap-16">
+        <section class="cv-intro lg:sticky lg:top-(--spacing-cv-intro-top)" aria-labelledby="cv-title">
+          <p class="cv-kicker !mb-4 text-sm !leading-[normal] !font-bold tracking-[var(--tracking-0-1-em)] text-accent">AMÉLIE HERMANS</p>
+          <h1 id="cv-title" class="!mb-4 !font-heading !text-cv-heading !leading-[var(--leading-1-1)] !text-heading">Mijn cv</h1>
+          <p class="cv-description !m-0 max-w-75 leading-[var(--leading-1-6)] text-text-muted">Mijn opleiding, ervaring en vaardigheden op één plek.</p>
+          <div class="cv-actions mt-6 flex flex-wrap items-center gap-6 md:mt-8">
+            <a class="ds-contact-control cv-download !border-brand !bg-brand !text-on-brand hover:!bg-deep-teal focus-visible:!bg-deep-teal" href="documenten/CV_Amelie_Hermans.pdf" download>Download cv</a>
+            <a class="cv-open inline-flex items-center gap-1 !text-brand !font-bold no-underline" aria-label="Open de pdf (opent in een nieuw tabblad)" href="documenten/CV_Amelie_Hermans.pdf" target="_blank" rel="noopener noreferrer"><span class="underline underline-offset-4">Open de pdf</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="cv-hint !mt-4 !mb-0 text-sm !leading-[normal] text-text-muted md:!mt-6">Open de pdf in een nieuw tabblad om in te zoomen.</p>
+        </section>
+        <section class="cv-document rounded-control bg-surface p-2 shadow-skill md:p-4" aria-label="Voorbeeld van mijn cv">
+          <a class="cv-preview block w-full" href="documenten/CV_Amelie_Hermans.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open het volledige cv van Amélie Hermans als pdf (opent in een nieuw tabblad)">
+            <img class="block h-auto w-full" src="img/cv-voorbeeld.png" alt="Voorbeeld van het cv van Amélie Hermans" />
+          </a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

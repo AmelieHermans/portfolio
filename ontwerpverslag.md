@@ -121,7 +121,7 @@ Bij dit ontwerp heb ik dus gekozen voor toegankelijkheid en overzichtelijkheid b
 
 ![3. Foto’s combineren met tekst](./verslag-afbeeldingen/image16.png)
 
-### Skils
+### Skills
 
 Voor het onderdeel ‘Skills’ wilde ik mijn technologieën, tools en persoonlijke vaardigheden op een aantrekkelijke en overzichtelijke manier presenteren.
 
@@ -165,7 +165,7 @@ Rechtsonder in de modal wordt telkens een willekeurige bloem als decoratie weerg
 
 ![4. Rekening houden met kleinere schermen](./verslag-afbeeldingen/image23.png)
 
-### Opleiding &ervaring
+### Opleiding & ervaring
 
 Voor het onderdeel ‘Opleiding & ervaring’ koos ik voor een tijdlijn, omdat dit een herkenbare en overzichtelijke manier is om mijn opleidingen en werkervaring chronologisch weer te geven.
 
@@ -209,7 +209,7 @@ AI stelde een eerste ontwerp voor een visitekaartje voor. Op basis daarvan heb i
 
 Hoewel ik het idee van een interactief visitekaartje origineel vond, paste het niet helemaal bij de rest van mijn portfolio. Bovendien was het minder toegankelijk, omdat de bezoeker het kaartje eerst moest omdraaien om mijn contactgegevens te kunnen bekijken.
 
-| Afbeelding 1 | Afbeelding 2 |
+| Voorkant | Achterkant |
 | --- | --- |
 | ![1. Interactief visitekaartje](./verslag-afbeeldingen/image30.png) | ![1. Interactief visitekaartje](./verslag-afbeeldingen/image31.png) |
 
@@ -273,7 +273,6 @@ Enkele voorbeelden hiervan zijn:
 | ![Problemen met de lay-out en vormgeving](./verslag-afbeeldingen/image34.png) | ![Problemen met de lay-out en vormgeving](./verslag-afbeeldingen/image35.png) | ![Problemen met de lay-out en vormgeving](./verslag-afbeeldingen/image36.png) | ![Problemen met de lay-out en vormgeving](./verslag-afbeeldingen/image37.png) |
 
 Wanneer ik deze problemen alleen met tekst probeerde uit te leggen, begreep AI niet altijd precies wat ik bedoelde. Daarom ben ik screenshots gaan toevoegen aan mijn prompts, samen met duidelijke instructies over wat er mis was en hoe ik het wilde aanpassen.
-
 Hierdoor begreep AI beter waar het probleem zich bevond en kon het gerichter aanpassingen uitvoeren.
 
 Uit deze problemen heb ik geleerd dat het bij visuele fouten vaak efficiënter is om een screenshot te combineren met een duidelijke instructie dan om het probleem uitsluitend met tekst te beschrijven. Daarnaast blijft het belangrijk om de aanpassingen van AI zelf kritisch te controleren.
@@ -303,7 +302,6 @@ Ik heb de ruimte tussen de secties verkleind. Bij de parcourssectie gebruik ik b
 #### 2. Lettergrootte bij het contactgedeelte
 
 Bij het contactgedeelte bleek de tekst ‘Ik maak graag kennis met je’ te klein in verhouding tot de rest van het ontwerp. Hierdoor viel deze tekst onvoldoende op.
-
 Om dit op te lossen, heb ik de tekst 20 px groot gemaakt. Daardoor is de tekst beter leesbaar en valt hij duidelijker op binnen het contactgedeelte.
 
 | Voor | Na |
@@ -316,6 +314,6 @@ Uit deze gebruikerstest bleek dat de algemene structuur van mijn portfolio goed 
 
 ### Gebruikte (AI-)tools en modellen
 
-- GPT-6.1 Terra licht: voor het maken van het portfolio, uitproberen van ideeën. Ook het maken van de afbeeldingen.
-- Sonnet 5.5 gemiddeld: voor het animeren van de vlinder
-- GPT-6.2: Helpen bij het schrijven van het ontwerpverslag
+- GPT-6.1 Terra licht: voor het maken van het portfolio, uitproberen van ideeën en het maken van de afbeeldingen.
+- Sonnet 5.5 gemiddeld: voor het animeren van de vlinder.
+- GPT-6.2: Helpen bij het schrijven van het ontwerpverslag.

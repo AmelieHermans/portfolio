@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="Projectdetails van Amélie Hermans" />
-    <title>ClubKompas — Amélie Hermans</title>
+    <title>ClubKompas</title>
     <link rel="icon" href="favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,7 +74,9 @@
             >
               2025 / Web Development
             </p>
-            <div class="relative flex items-start justify-between gap-4 pr-12 md:pr-16 lg:pr-24">
+            <div
+              class="relative flex items-start justify-between gap-4 pr-12 md:pr-16 lg:pr-24"
+            >
               <h1
                 class="!text-project-title !leading-none max-md:!text-project-title-mobile max-sm:!text-4xl"
               >
@@ -87,7 +89,9 @@
                 class="pointer-events-none absolute top-0 right-0 w-8 md:w-12 lg:w-20"
               />
             </div>
-            <p class="!mt-4 !mb-0 pr-12 text-text-muted md:!mt-6 md:pr-16 lg:pr-24">
+            <p
+              class="!mt-4 !mb-0 pr-12 text-text-muted md:!mt-6 md:pr-16 lg:pr-24"
+            >
               Administratie en communicatie op één plek.
             </p>
             <a
@@ -352,51 +356,99 @@
           aria-label="Afbeelding vergroten"
         >
           <div
-            class="gallery-view grid grid-cols-(--grid-template-columns-gallery-mobile) items-center gap-1 p-3 md:grid-cols-(--grid-template-columns-gallery) md:gap-3 md:p-6"
+            class="gallery-view grid grid-cols-1 items-center gap-3 p-3 md:grid-cols-(--grid-template-columns-gallery) md:p-6"
           >
+            <!-- Sluiten -->
             <button
               class="gallery-close select-none col-span-full flex items-center justify-center gap-2 justify-self-end rounded-lg border border-solid border-border bg-transparent px-4 py-3 text-text hover:border-brand hover:ring-1 hover:ring-brand"
               type="button"
               aria-label="Sluit afbeelding"
             >
               SLUITEN
-              <span class="material-symbols-outlined" aria-hidden="true"
-                >close</span
-              >
+              <span class="material-symbols-outlined" aria-hidden="true">
+                close
+              </span>
             </button>
+
+            <!-- Vorige afbeelding: desktop -->
             <button
-              class="gallery-prev select-none flex size-12 items-center justify-center rounded-lg border border-solid border-border bg-transparent text-text max-md:size-11 hover:border-brand hover:ring-1 hover:ring-brand"
+              class="gallery-prev select-none hidden size-12 items-center justify-center rounded-lg border border-solid border-border bg-transparent text-text hover:border-brand hover:ring-1 hover:ring-brand md:flex"
               type="button"
               aria-label="Vorige afbeelding"
             >
               <span
                 class="material-symbols-outlined !text-2xl"
                 aria-hidden="true"
-                >chevron_backward</span
               >
+                chevron_backward
+              </span>
             </button>
+
+            <!-- Afbeelding -->
             <img
-              class="gallery-large h-[var(--size-step-55-vh)] w-full bg-transparent object-contain md:h-(--height-gallery-image)"
+              class="gallery-large h-auto w-full bg-transparent object-contain md:h-(--height-gallery-image)"
               alt=""
             />
+
+            <!-- Volgende afbeelding: desktop -->
             <button
-              class="gallery-next select-none flex size-12 items-center justify-center rounded-lg border border-solid border-border bg-transparent text-text max-md:size-11 hover:border-brand hover:ring-1 hover:ring-brand"
+              class="gallery-next select-none hidden size-12 items-center justify-center rounded-lg border border-solid border-border bg-transparent text-text hover:border-brand hover:ring-1 hover:ring-brand md:flex"
               type="button"
               aria-label="Volgende afbeelding"
             >
               <span
                 class="material-symbols-outlined !text-2xl"
                 aria-hidden="true"
-                >chevron_forward</span
               >
+                chevron_forward
+              </span>
             </button>
+
+            <!-- Beschrijving -->
             <p
               class="gallery-caption col-span-full !m-0 text-center text-sm !leading-normal text-text"
               aria-live="polite"
             ></p>
+
+            <!-- Nummering: desktop -->
             <p
-              class="gallery-count col-span-full !m-0 !mb-1 text-center text-xs text-text-muted"
+              class="gallery-count col-span-full !m-0 !mb-1 hidden text-center text-xs text-text-muted md:block"
             ></p>
+
+            <!-- Navigatie: mobiel -->
+            <div
+              class="col-span-full flex items-center justify-center gap-4 md:hidden!"
+            >
+              <button
+                class="gallery-prev select-none flex size-11 items-center justify-center rounded-lg border border-solid border-border bg-transparent text-text hover:border-brand hover:ring-1 hover:ring-brand"
+                type="button"
+                aria-label="Vorige afbeelding"
+              >
+                <span
+                  class="material-symbols-outlined !text-2xl"
+                  aria-hidden="true"
+                >
+                  chevron_backward
+                </span>
+              </button>
+
+              <p
+                class="gallery-count !m-0 min-w-12 text-center text-xs text-text-muted"
+              ></p>
+
+              <button
+                class="gallery-next select-none flex size-11 items-center justify-center rounded-lg border border-solid border-border bg-transparent text-text hover:border-brand hover:ring-1 hover:ring-brand"
+                type="button"
+                aria-label="Volgende afbeelding"
+              >
+                <span
+                  class="material-symbols-outlined !text-2xl"
+                  aria-hidden="true"
+                >
+                  chevron_forward
+                </span>
+              </button>
+            </div>
           </div>
         </dialog>
         <nav

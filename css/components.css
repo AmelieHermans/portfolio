@@ -1,0 +1,126 @@
+/* Herbruikbare componenten; inhoud en gedrag blijven bij de pagina. */
+.ds-navigation {
+  height: var(--size-navigation-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-none) var(--ratio-step-5-percent);
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  width: var(--ratio-step-100-percent);
+  background: var(--color-navigation-surface);
+  border-bottom: var(--border-control-width) solid
+    var(--color-navigation-border);
+}
+.ds-category-button,
+.ds-skill-button {
+  cursor: pointer;
+  font: inherit;
+}
+.ds-category-button {
+  padding: var(--space-control-block) var(--space-control-inline);
+  border: var(--border-control-width) solid var(--primary);
+  border-radius: var(--radius-category);
+  background: var(--color-skill-surface);
+  color: var(--primary);
+  font-weight: var(--font-weight-bold);
+}
+.ds-category-button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.ds-skill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-icon-label);
+  min-height: var(--size-skill-min);
+  padding: var(--space-control-block) var(--space-control-inline);
+  border: var(--border-control-width) solid var(--color-skill-border);
+  border-radius: var(--radius-skill);
+  background: var(--color-skill-surface);
+  color: var(--text);
+  font-weight: var(--font-weight-bold);
+  box-shadow: var(--shadow-skill);
+  transition:
+    transform var(--motion-control),
+    border-color var(--motion-control);
+}
+.ds-skill-button:hover,
+.ds-skill-button[aria-pressed="true"] {
+  transform: translateY(var(--space-skill-lift));
+  border-color: var(--color-skill-selected-border);
+}
+.ds-skill-button svg,
+.ds-skill-button img {
+  width: var(--size-skill-icon);
+  height: var(--size-skill-icon);
+  object-fit: contain;
+}
+.ds-contact-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-icon-label);
+  min-height: var(--size-control-min);
+  padding: var(--space-control-block) var(--space-control-inline);
+  border: var(--border-control-width) solid var(--color-contact-border);
+  border-radius: var(--radius-control);
+  background: var(--color-contact-surface);
+  color: var(--color-contact-text);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-bold);
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    transform var(--motion-control),
+    background var(--motion-control);
+}
+.ds-contact-control:hover,
+.ds-contact-control:focus-visible {
+  background: var(--color-surface);
+  transform: translateY(var(--space-contact-lift));
+}
+.ds-contact-control img {
+  width: var(--size-contact-icon);
+  height: var(--size-contact-icon);
+  flex: none;
+}
+/* Statussen van de tijdlijnknoppen. */
+.parcours-switch button:hover:not(:disabled):not([aria-pressed="true"]) {
+  background: var(--color-category-hover);
+}
+
+/* Interactiestatussen van gedeelde bedieningen. */
+.ds-category-button:hover:not(:disabled):not([aria-pressed="true"]) {
+  background: var(--color-category-hover);
+}
+.parcours-switch button:focus-visible,
+.ds-category-button:focus-visible,
+.ds-skill-button:focus-visible,
+.ds-contact-control:focus-visible {
+  outline: var(--outline-control-width) solid var(--color-control-focus);
+  outline-offset: var(--outline-control-offset);
+}
+.parcours-switch button:disabled,
+.ds-category-button:disabled,
+.ds-skill-button:disabled,
+.ds-contact-control:disabled {
+  opacity: var(--opacity-control-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+.parcours-switch button[aria-invalid="true"],
+.ds-category-button[aria-invalid="true"],
+.ds-skill-button[aria-invalid="true"],
+.ds-contact-control[aria-invalid="true"] {
+  border-color: var(--color-control-error);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-skill-button,
+  .ds-contact-control {
+    transition: none;
+  }
+}

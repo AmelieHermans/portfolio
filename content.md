@@ -17,13 +17,13 @@ Portfolio
 │   ├── 4. Skills (#skills)
 │   ├── 5. Educatie & werk (#parcours)
 │   └── 6. Contact en footer (#contact)
-├── Cv (cv.html, bereikbaar via de navigatie)
+├── Cv (paginas/cv.html, bereikbaar via de navigatie)
 └── Projectpagina's (bereikbaar via de projecttickets)
-    ├── Feest op Tafel (feest-op-tafel.html)
-    ├── Chez Natalie (chez-natalie.html)
-    ├── ClubKompas (clubkompas.html)
-    ├── Query Coach (query-coach.html)
-    └── EcoRise (ecorise.html)
+    ├── Feest op Tafel (paginas/feest-op-tafel.html)
+    ├── Chez Natalie (paginas/chez-natalie.html)
+    ├── ClubKompas (paginas/clubkompas.html)
+    ├── Query Coach (paginas/query-coach.html)
+    └── EcoRise (paginas/ecorise.html)
 ```
 
 De bezoeker maakt eerst kort kennis met mij en ziet daarna meteen mijn werk. Vervolgens komen mijn persoonlijke interesses, vaardigheden en parcours aan bod. Contact staat onderaan en is ook rechtstreeks via de navigatie bereikbaar.
@@ -98,7 +98,7 @@ Elke projectpagina bevat de datum, het vak, de context, de realisatie en mijn bi
 | Query Coach    | Een leerplatform voor SQL. Ik werkte aan de interface, de database, het idee en de structuur.                                     |
 | EcoRise        | Een strategisch bordspel. Ik werkte mee aan de spellogica, interacties, het spelbord en de grondstofsystemen.                     |
 
-De volledige projectinhoud en beeldbeschrijvingen staan verderop in dit document. Op de site staan de projecttickets in `index.html` en de projectdetails in `project.html`.
+De volledige projectinhoud en beeldbeschrijvingen staan verderop in dit document. Op de site staan de projecttickets in `index.html` en de projectdetails in afzonderlijke pagina’s onder `paginas/`.
 
 ## Foto's bij Over mij
 
@@ -150,7 +150,7 @@ In een groepsproject met vier teamleden werkte ik samen aan de frontend en het U
 
 #### Tools
 
-- Git
+- GitHub
 - Clockify
 - Jira
 
@@ -320,7 +320,7 @@ In teamverband werkte ik mee aan het concept en de gebruiksvriendelijkheid. Ik n
 
 #### Tools
 
-- Git
+- GitHub
 - Neon Database
 - Adobe Illustrator
 
@@ -371,7 +371,7 @@ In dit groepsproject droeg ik bij aan de spellogica, interacties en de opbouw va
 
 #### Tools
 
-- Git
+- GitHub
 - VS Code
 
 #### Concept
@@ -427,7 +427,7 @@ Ik wandel graag in de natuur en in de bergen. Zo blijf ik actief, ontdek ik nieu
 
 ### Tools
 
-- Git
+- GitHub
 - Figma
 - Jira
 - Clockify
@@ -458,7 +458,7 @@ Ik wandel graag in de natuur en in de bergen. Zo blijf ik actief, ontdek ik nieu
 | Tailwind CSS               | Gebruikt voor de vormgeving van ClubKompas en Feest op Tafel.                                             |
 | SQL                        | Gebruikt voor de database en oefeningen van Query Coach.                                                  |
 | MySQL                      | Gebruikt als database bij Feest op Tafel en ClubKompas.                                                   |
-| Git                        | Gebruikt voor versiebeheer bij verschillende projecten, waaronder Feest op Tafel, Query Coach en EcoRise. |
+| GitHub                     | Gebruikt voor versiebeheer bij verschillende projecten, waaronder Feest op Tafel, Query Coach en EcoRise. |
 | Figma                      | Gebruikt voor het interactieve prototype van Chez Natalie.                                                |
 | Jira                       | Gebruikt als projecttool bij Feest op Tafel.                                                              |
 | Clockify                   | Gebruikt tijdens Feest op Tafel en Chez Natalie.                                                          |
@@ -488,16 +488,20 @@ Accountancy & IT
 KOsh23 campus ELT, Herentals
 
 ### ervaring
-
-4–14 AUG & 1–12 SEP 2025
+Zomer 2026
+STAD HERENTALS · STUDENTENJOB
+Administratief- & onthaalmedewerker
+Ik voerde verschillende administratieve taken uit, waaronder het ordenen en actualiseren van rijbewijsfiches. Ik controleerde of personen al een rijbewijs in bankkaartmodel hadden en of er eventuele rijverboden waren. Daarnaast maakte ik nieuwe fiches en labels voor kaften aan en keek ik bewindvoeringen na.
+Aan het onthaal hielp ik burgers verder met het afleveren van identiteitskaarten, rijbewijzen en paspoorten en het maken van afspraken.
+Zomer 2025
 STAD HERENTALS · STUDENTENJOB
 Administratief medewerker
 Bij de jeugddienst hielp ik met de voorbereiding van kampen, De Sjallekes en NoMo: administratie, documenten afdrukken en materiaal klaarzetten. Bij burgerzaken digitaliseerde en ordende ik documenten, waaronder huisnummeringen, nationaliteitsdossiers en archieven van de begraafplaats.
-1–31 AUG 2024
+Zomer 2024
 STAD HERENTALS · STUDENTENJOB
 Boekhouder & onthaalmedewerker
 Ik werkte halftijds als boekhouder en hielp klanten aan het onthaal. Ik leverde identiteitskaarten, rijbewijzen en paspoorten af, registreerde adreswijzigingen en bemande de telefooncentrale.
-18 JUL–5 AUG 2022 & 17 JUL–4 AUG 2023
+Zomer 2023 & Zomer 2022
 STAD HERENTALS · STUDENTENJOB
 Boekhouder
 Ik boekte inkomende en uitgaande facturen, keek rappels van parkeerboetes na en verstuurde ze, hield het kasboek van het Netepark bij en telde en sorteerde geld.
@@ -516,27 +520,24 @@ github: https://github.com/AmelieHermans
 
 **Footer:** AMÉLIE HERMANS · BEDANKT VOOR JE BEZOEK
 
-## Nog aan te vullen of te controleren
 
-| Wat ontbreekt of moet worden nagekeken?                                                  | Van wie / volgende stap                                                     |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Eventueel meer beelden van EcoRise; op de projectpagina staat momenteel alleen het logo. | Ik vraag zo nodig geschikte beelden en toestemming aan mijn projectteam.    |
-| Eventuele aanvullende informatie of bronnen van externe teksten.                         | Ik ga na of er tekst is overgenomen en vul de exacte bron in als dat zo is. |
+## Wat ontbreekt er?
 
-De projectlinks, demo en contactgegevens zijn gecontroleerd.
+Er ontbreekt momenteel geen inhoud voor de geplande onderdelen.
 
 ## Bronnen en herkomst
 
 | Materiaal                                                               | Herkomst en status                                                                                                                         |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Mijn logo en persoonlijke foto's                                        | Door mij aangeleverd in `img/`.                                                                                                            |
+| Mijn logo en persoonlijke foto's                                        | Door mij aangeleverd. Mijn logo staat in `img/logos/`; de persoonlijke foto's staan in `img/`.                                            |
 | Projectbeelden                                                          | Ik maakte de screenshots zelf. Ze zijn opgeslagen in `img/projecten/`.                                                                     |
-| Landschapsbeelden                                                       | Aangevraagd als met AI gemaakte beelden; opgeslagen als `img/contact-landschap.png` en `img/contact-landschap-2.png`.                      |
-| Bloemen en bloemenhoek                                                  | Volgens het bestaande inhoudsplan gemaakt met OpenAI-beeldgeneratie, geïnspireerd op het introlandschap. Bestanden staan in `img/`.        |
+| Landschapsbeelden                                                       | Gegenereerd met ChatGPT; opgeslagen als `img/contact-landschap.png` en `img/contact-landschap-2.png`.                                       |
+| Bloemen en bloemenhoek                                                  | Gegenereerd met ChatGPT, geïnspireerd op het introlandschap. De bestanden staan in `img/bloemen/`.                                        |
 | Vlinderframes                                                           | Gemaakt met Claude op basis van de vlinderafbeelding en opgeslagen in `img/vlinder-frames/`.                                               |
-| Aangeleverde logo's van Livewire, StarUML, VS Code en Adobe Illustrator | Door mij aangeleverde bestanden; de oorspronkelijke vindplaatsen zijn niet vastgelegd.                                                     |
-| Overige technologie- en merkiconen                                      | [Simple Icons](https://simpleicons.org/); geladen via `cdn.simpleicons.org`. Ik controleer ook de merkrichtlijnen van de betrokken merken. |
-| Envelop- en telefoonicoon                                               | [Heroicons](https://github.com/tailwindlabs/heroicons) van Tailwind Labs, lokaal opgeslagen; MIT-licentie.                                 |
-| Lettertypes                                                             | Signika en DM Sans via [Google Fonts](https://fonts.google.com/). De definitieve licentiegegevens moet ik nog controleren.                 |
+| Aangeleverde logo's van Livewire, StarUML, VS Code en Adobe Illustrator | Door mij aangeleverde bestanden in `img/logos/`.                                    |
+| CSS-icoon | [Simple Icons](https://simpleicons.org/), lokaal opgeslagen als `img/svg/css.svg`. |
+| Overige technologie- en merkiconen                                      | Van de website van [Simple Icons](https://simpleicons.org/). |
+| Envelop- en telefoonicoon                                               | Van de website van [Heroicons](https://heroicons.com/) van Tailwind Labs; lokaal opgeslagen in `img/svg/`.                                |
+| Pictogrammen op de Query Coach-pagina                                    | [Google Material Symbols](https://fonts.google.com/icons), geladen via Google Fonts.                                                       |
+| Lettertypes                                                             | Signika en DM Sans via [Google Fonts](https://fonts.google.com/).                 |
 
-De sociale pictogrammen zijn als lokale SVG-bestanden overgenomen uit de eerder bestaande contactsectie; hun oorspronkelijke herkomst is niet vastgelegd. Het menupictogram is voor dit portfolio getekend als lokale SVG.

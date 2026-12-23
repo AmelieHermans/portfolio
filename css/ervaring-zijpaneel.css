@@ -1,0 +1,181 @@
+/* Tijdlijn: één zijpaneel, met hetzelfde papier als de projecttickets. */
+.timeline-item summary {
+  display: flex;
+  align-items: center;
+  min-width: var(--size-control-min);
+  min-height: var(--size-control-min);
+  list-style: none;
+}
+.timeline-item summary::-webkit-details-marker {
+  display: none;
+}
+.experience-extra {
+  margin-top: calc(var(--spacing) * 6);
+  padding: calc(var(--spacing) * 6);
+  border-radius: calc(var(--spacing) * 3);
+  background-color: var(--surface);
+  background-image: var(--paper-texture);
+  color: var(--text);
+  box-shadow: 0 calc(var(--spacing) * 2) calc(var(--spacing) * 6)
+    var(--color-deep-teal-opacity-8-6);
+}
+.experience-extra p {
+  margin: var(--space-none);
+  line-height: var(--leading-relaxed);
+}
+.butterfly-flight {
+  position: absolute;
+  inset: var(--size-step-neg-80) 0 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+.butterfly-flight svg {
+  position: absolute;
+  top: calc(var(--spacing) * 20);
+  left: 0;
+  overflow: visible;
+}
+.butterfly-trail {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 4;
+  opacity: 0.55;
+  animation: butterfly-trail-fade 0.8s ease calc(var(--flight-duration) + 1s)
+    forwards;
+}
+.butterfly-trail-mask {
+  fill: none;
+  stroke: white;
+  stroke-width: 12;
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  animation: butterfly-trail-draw var(--flight-duration)
+    cubic-bezier(0.22, 0.6, 0.25, 1) forwards;
+}
+@keyframes butterfly-trail-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes butterfly-trail-fade {
+  to {
+    opacity: 0;
+  }
+}
+.butterfly-flight span {
+  position: absolute;
+  top: calc(var(--spacing) * 20);
+  left: 0;
+  width: calc(var(--spacing) * 18);
+  height: calc(var(--spacing) * 14);
+  offset-anchor: center;
+  offset-rotate: 0deg;
+  animation: butterfly-route var(--flight-duration, 3600ms)
+    cubic-bezier(0.22, 0.6, 0.25, 1) both;
+}
+.butterfly-flight canvas {
+  display: block;
+  width: var(--ratio-step-100-percent);
+  height: var(--ratio-step-100-percent);
+  object-fit: contain;
+}
+@keyframes butterfly-route {
+  0% {
+    opacity: 0;
+    offset-distance: var(--ratio-step-0-percent);
+    transform: translateY(var(--size-step-3)) rotate(-8deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  24% {
+    transform: translateY(var(--size-step-neg-4)) rotate(4deg);
+  }
+  43% {
+    transform: translateY(var(--size-step-2)) rotate(-4deg);
+  }
+  61% {
+    transform: translateY(var(--size-step-neg-3)) rotate(3deg);
+  }
+  80% {
+    transform: translateY(var(--size-step-1)) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    offset-distance: var(--ratio-step-100-percent);
+    transform: translateY(0) rotate(0);
+  }
+}
+.experience-dialog {
+  max-width: min(
+    var(--size-step-440),
+    calc(var(--size-step-100-vw) - calc(var(--spacing) * 12))
+  );
+  max-height: calc(var(--size-step-100-dvh) - calc(var(--spacing) * 12));
+  overflow: auto;
+  padding: calc(var(--spacing) * 12) calc(var(--spacing) * 8)
+    calc(var(--spacing) * 8);
+  border: 0;
+  border-radius: calc(var(--spacing) * 3);
+  background-color: var(--surface);
+  background-image: var(--paper-texture);
+  color: var(--text);
+}
+.experience-dialog::backdrop {
+  background: var(--color-deep-teal-opacity-60);
+}
+.experience-dialog h3 {
+  margin: var(--space-none) calc(var(--spacing) * 8) calc(var(--spacing) * 4)
+    var(--space-none);
+}
+.experience-dialog p {
+  margin: var(--space-none);
+  line-height: var(--leading-relaxed);
+}
+.experience-dialog-close {
+  position: absolute;
+  right: calc(var(--spacing) * 3);
+  top: calc(var(--spacing) * 2);
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--text-dialog-close);
+  cursor: pointer;
+}
+@media (width >= 64rem) {
+  .experience-extra {
+    position: absolute;
+    left: calc(var(--ratio-step-54-percent) + var(--size-step-15));
+    right: 0;
+    top: 0;
+    margin: var(--space-none);
+  }
+  .timeline-item:has(details[open]) {
+    min-height: max(
+      calc(var(--spacing) * 45),
+      var(--experience-panel-height, 0px)
+    );
+  }
+}
+@media (width < 64rem) {
+  .experience-extra {
+    display: none;
+  }
+  .no-js .experience-extra {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .butterfly-flight span {
+    animation: none;
+    offset-distance: var(--ratio-step-100-percent);
+  }
+  .butterfly-flight svg {
+    display: none;
+  }
+}

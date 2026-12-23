@@ -1,0 +1,63 @@
+.flower-skill {
+  animation: flower-appear 0.4s both;
+  animation-delay: calc(var(--flower-order, 0) * var(--motion-skill-stagger));
+}
+.flower-dialog {
+  background:
+    var(--dialog-flower) right calc(var(--spacing) * 3) bottom
+      var(--size-step-neg-16) / calc(var(--spacing) * 16)
+      calc(var(--spacing) * 26) no-repeat,
+    var(--paper-texture),
+    var(--surface);
+}
+.flower-dialog::backdrop {
+  background: var(--color-deep-teal-opacity-60);
+}
+.flower-dialog-close:focus-visible {
+  outline: var(--size-step-3) solid var(--accent);
+}
+.skills-flowers button:focus-visible {
+  outline: var(--size-step-3) solid var(--accent);
+  outline-offset: var(--size-step-3);
+}
+@keyframes flower-appear {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing) * 2));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-skill-button {
+    animation: none;
+    transition: none;
+  }
+}
+
+.flower-skill:nth-child(2) {
+  --flower-order: 1;
+}
+.flower-skill:nth-child(3) {
+  --flower-order: 2;
+}
+.flower-skill:nth-child(4) {
+  --flower-order: 3;
+}
+.flower-skill:nth-child(5) {
+  --flower-order: 4;
+}
+.flower-skill:nth-child(6) {
+  --flower-order: 5;
+}
+.flower-skill:nth-child(7) {
+  --flower-order: 6;
+}
+.flower-skill:nth-child(8) {
+  --flower-order: 7;
+}
+.flower-skill:nth-child(9) {
+  --flower-order: 8;
+}

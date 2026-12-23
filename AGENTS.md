@@ -37,9 +37,9 @@ Schrijf **“ik maakte”** of **“ik werkte mee aan”**, niet “ik creëerde
 ## Code en design system
 
 - De site is statisch en gebruikt HTML, CSS, JavaScript en gedeeltelijk Tailwind CSS. Voeg geen framework of buildproces toe zonder opdracht.
-- Lees `design-system.md` en gebruik de semantische tokens in `@theme` in `tailwind-input.css`. De globale stijlen staan in `style.css`. Bekijk ook de geladen componentbestanden, zoals `skills-flowers.css` en `ervaring-zijpaneel.css`, en controleer bestaande overrides voordat je iets wijzigt.
-- Hergebruik de componenten in `components.css` en de functies in `components.js`; voorbeelden staan in `design-system.md`. Gebruik Tailwind-utilities als ze de code vereenvoudigen; gebruik de automatische detectie van Tailwind-klassen en voer `npm run build:css` uit. Voeg geen Preflight-reset toe.
-- Projecttickets staan in `index.html`; elk project heeft een eigen HTML-pagina met volledige inhoud zonder JavaScript. Houd bij inhoudelijke wijzigingen ook de oudere sjablonen in `project.html` gelijk en controleer de projectpagina apart.
+- Lees `design-system.md` en gebruik de semantische tokens in `@theme` in `css/tailwind-input.css`. De globale stijlen staan in `css/style.css`. Bekijk ook de geladen componentbestanden, zoals `css/skills-flowers.css` en `css/ervaring-zijpaneel.css`, en controleer bestaande overrides voordat je iets wijzigt.
+- Hergebruik de componenten in `css/components.css` en de functies in `js/components.js`; voorbeelden staan in `design-system.md`. Gebruik Tailwind-utilities als ze de code vereenvoudigen; gebruik de automatische detectie van Tailwind-klassen en voer `npm run build:css` uit. Voeg geen Preflight-reset toe.
+- Projecttickets staan in `index.html`; elk project heeft een eigen HTML-pagina met volledige inhoud zonder JavaScript. Controleer bij inhoudelijke wijzigingen de betrokken projectpagina in `paginas/` apart.
 - Gebruik geen rechtstreekse waarden zoals `text-[10px]`, hexkleuren of pixelafstanden in componenten. Gebruik bestaande Tailwind-klassen of voeg een semantische token toe in `@theme`.
 - Zet eigen beelden in `img/` en projectbeelden in `img/projecten/`. Gebruik bestaande assets en controleer bestandsverwijzingen.
 

@@ -1,0 +1,1741 @@
+:root {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: var(--space-none);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+button,
+a {
+  font: inherit;
+}
+a {
+  color: inherit;
+  min-width: var(--size-control-min);
+  min-height: var(--size-control-min);
+}
+button {
+  cursor: pointer;
+  min-width: var(--size-control-min);
+  min-height: var(--size-control-min);
+}
+.topbar .brand,
+.topbar nav a {
+  display: inline-flex;
+  align-items: center;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: var(--size-step-3) solid var(--color-control-focus);
+  outline-offset: calc(var(--spacing) * 1);
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--font-size-30);
+  text-decoration: none;
+  line-height: 1;
+}
+.brand span {
+  color: var(--accent);
+}
+nav {
+  display: flex;
+  gap: calc(var(--spacing) * 8);
+}
+nav a {
+  text-decoration: none;
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-bold);
+}
+nav a:hover {
+  color: var(--accent);
+}
+.sticky {
+  position: sticky;
+  top: calc(var(--spacing) * 18);
+  height: calc(var(--size-step-100-vh) - calc(var(--spacing) * 18));
+  overflow: hidden;
+}
+h1,
+h2,
+h3,
+p {
+  margin-top: var(--space-none);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
+}
+h1 {
+  font-size: clamp(
+    var(--font-size-5-rem),
+    var(--font-size-10-vw),
+    var(--font-size-10-rem)
+  );
+  line-height: 1;
+  letter-spacing: var(--tracking-neg-0-055-em);
+  margin: var(--space-none);
+}
+em {
+  font-weight: var(--font-weight-regular);
+}
+.hero-bottom {
+  position: absolute;
+  bottom: var(--size-step-2-5-rem);
+  left: var(--ratio-step-7-percent);
+  right: var(--ratio-step-7-percent);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  font-size: var(--font-size-9);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-0-13-em);
+}
+.scroll-hint b {
+  display: block;
+  font-size: var(--font-size-25);
+  margin-top: calc(var(--spacing) * 2);
+}
+
+.project-row:hover {
+  padding-left: calc(var(--spacing) * 4);
+  padding-right: calc(var(--spacing) * 4);
+}
+.project-button {
+  font-size: var(--font-size-10);
+  font-weight: var(--font-weight-bold);
+}
+dialog {
+  border: 0;
+  padding: var(--space-none);
+  background: var(--surface);
+  color: var(--text);
+  width: min(var(--size-step-900), var(--size-step-92-vw));
+  max-height: var(--size-step-90-vh);
+}
+dialog::backdrop {
+  background: var(--color-dark-ink-opacity-78-8);
+}
+@media (width < 48rem) {
+  .brand {
+    font-size: var(--font-size-25);
+  }
+  nav {
+    order: 3;
+    overflow-x: auto;
+    width: var(--ratio-step-100-percent);
+    gap: calc(var(--spacing) * 6);
+    padding: calc(var(--spacing) * 3) var(--space-none) calc(var(--spacing) * 1);
+  }
+  nav a {
+    white-space: nowrap;
+    font-size: var(--font-size-11);
+  }
+
+  h1 {
+    font-size: clamp(
+      var(--font-size-4-4-rem),
+      var(--font-size-16-vw),
+      var(--font-size-7-rem)
+    );
+  }
+  .hero-bottom {
+    left: var(--ratio-step-5-percent);
+    right: var(--ratio-step-5-percent);
+    font-size: var(--font-size-8);
+  }
+  .hero-bottom > span:first-child,
+  .hero-bottom > span:last-child {
+    display: none;
+  }
+  .hero-bottom {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sticky {
+    position: relative;
+    top: auto;
+    min-height: var(--size-step-650);
+  }
+
+  .timeline-progress {
+    height: var(--ratio-step-100-percent);
+  }
+  * {
+    transition: none !important;
+  }
+}
+/* Projecten als toegankelijke programmickets */
+@media (width < 48rem) {
+  .project-row:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .project-button {
+    font-size: var(--font-size-9);
+  }
+}
+/* Een rij tickets die meebeweegt met het scrollen. */
+.project-row,
+.project-row:last-child:nth-child(odd) {
+  grid-column: auto;
+  transform: translateX(
+      calc(
+        var(--ticket-offset, 0) * var(--ticket-direction, 1) *
+          var(--size-step-55)
+      )
+    )
+    rotate(calc(var(--ticket-offset, 0) * var(--ticket-direction, 1) * 2deg));
+  opacity: calc(1 - var(--ticket-offset, 0) * 0.32);
+  transition: box-shadow 0.25s;
+}
+.project-row:nth-child(even) {
+  --ticket-direction: -1;
+}
+.project-row:hover {
+  transform: translateX(
+      calc(
+        var(--ticket-offset, 0) * var(--ticket-direction, 1) *
+          var(--size-step-55)
+      )
+    )
+    rotate(calc(var(--ticket-offset, 0) * var(--ticket-direction, 1) * 2deg));
+}
+@media (width < 48rem) {
+  .project-row,
+  .project-row:last-child:nth-child(odd) {
+    transform: translateX(
+        calc(
+          var(--ticket-offset, 0) * var(--ticket-direction, 1) *
+            var(--size-step-22)
+        )
+      )
+      rotate(calc(var(--ticket-offset, 0) * var(--ticket-direction, 1) * 1deg));
+  }
+  .project-row:hover {
+    transform: translateX(
+        calc(
+          var(--ticket-offset, 0) * var(--ticket-direction, 1) *
+            var(--size-step-22)
+        )
+      )
+      rotate(calc(var(--ticket-offset, 0) * var(--ticket-direction, 1) * 1deg));
+  }
+}
+/* Een programma in de vorm van klassieke toegangskaarten. */
+.project-row,
+.project-row:last-child:nth-child(odd) {
+  grid-template-areas: "image title stub" "image description stub";
+  gap: calc(var(--spacing) * 2) calc(var(--spacing) * 8);
+  min-height: calc(var(--spacing) * 47);
+  padding: calc(var(--spacing) * 6) var(--space-none) calc(var(--spacing) * 6)
+    calc(var(--spacing) * 8) !important;
+}
+.project-thumb,
+.project-row:last-child:nth-child(odd) .project-thumb {
+  grid-area: image;
+  border: var(--size-step-1) solid var(--line);
+}
+.project-button {
+  grid-area: stub;
+  align-self: stretch;
+  justify-self: stretch;
+  margin: calc(var(--spacing) * -6) var(--space-none);
+  padding: calc(var(--spacing) * 6) calc(var(--spacing) * 4);
+  background: var(--tint);
+  color: var(--text);
+  white-space: normal;
+  line-height: var(--leading-normal);
+}
+.project-button:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+@media (width < 48rem) {
+  .project-row,
+  .project-row:last-child:nth-child(odd) {
+    grid-template-areas: "image title" "image description" "stub stub";
+    gap: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    min-height: 0;
+    padding: calc(var(--spacing) * 6) calc(var(--spacing) * 6) var(--space-none) !important;
+  }
+  .project-button {
+    margin: calc(var(--spacing) * 3) calc(var(--spacing) * -6) var(--space-none);
+    padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+    text-align: left;
+  }
+  .project-row:before {
+    left: var(--size-step-neg-11);
+  }
+}
+/* Verfijnde affiche-details en ruimte voor liggende beelden. */
+.project-row,
+.project-row:last-child:nth-child(odd) {
+  grid-template-columns:
+    minmax(calc(var(--spacing) * 45), var(--size-step-230))
+    minmax(0, 1fr) minmax(var(--size-step-150), 0.52fr);
+  column-gap: calc(var(--spacing) * 8);
+}
+.project-thumb,
+.project-row:last-child:nth-child(odd) .project-thumb {
+  width: var(--ratio-step-100-percent);
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: contain;
+  object-position: center;
+  background: var(--bg);
+  padding: calc(var(--spacing) * 1);
+}
+.project-button {
+  background-size: var(--size-step-9) var(--size-step-9);
+  background-repeat: repeat-x;
+}
+.project-button:after {
+  color: var(--accent);
+  font-size: var(--font-size-15);
+  letter-spacing: var(--tracking-0-25-em);
+}
+.project-button:hover:after {
+  color: var(--on-primary);
+}
+@media (width < 48rem) {
+  .project-row,
+  .project-row:last-child:nth-child(odd) {
+    grid-template-columns:
+      minmax(var(--size-step-105), var(--ratio-step-38-percent))
+      minmax(0, 1fr);
+    column-gap: calc(var(--spacing) * 4);
+  }
+  .project-thumb,
+  .project-row:last-child:nth-child(odd) .project-thumb {
+    width: var(--ratio-step-100-percent);
+    height: auto;
+    aspect-ratio: 16/10;
+  }
+  .project-button:after {
+    display: inline;
+    margin: var(--space-none) var(--space-none) var(--space-none)
+      calc(var(--spacing) * 3);
+    font-size: var(--font-size-12);
+  }
+}
+
+.opening[data-concept="portrait"] h1 {
+  grid-column: 1;
+}
+@media (width < 48rem) {
+  .opening[data-concept="portrait"] .scroll-hint b {
+    font-size: var(--font-size-15);
+    margin-top: calc(var(--spacing) * 1);
+  }
+}
+/* Definitieve opening: de artiest achter de code. */
+.opening[data-concept="portrait"] h1 {
+  font-size: clamp(
+    var(--font-size-5-rem),
+    var(--font-size-9-vw),
+    var(--font-size-9-rem)
+  );
+  line-height: 1;
+}
+.opening[data-concept="portrait"] .hero-bottom {
+  left: var(--ratio-step-8-percent);
+  right: var(--ratio-step-8-percent);
+}
+.opening[data-concept="portrait"] .hero-bottom .scroll-hint {
+  text-align: center;
+}
+@media (width < 48rem) {
+  .opening[data-concept="portrait"] h1 {
+    font-size: clamp(
+      var(--font-size-3-6-rem),
+      var(--font-size-15-vw),
+      var(--font-size-5-5-rem)
+    );
+  }
+  .opening[data-concept="portrait"] .hero-bottom {
+    bottom: calc(var(--spacing) * 3);
+  }
+  .opening[data-concept="portrait"] .hero-bottom .scroll-hint {
+    font-size: var(--font-size-8);
+  }
+}
+/* De programma-affiche krijgt een persoonlijke rol achter de schermen. */
+/* Backstage-affiche en grotere verhalen. */
+.opening[data-concept="portrait"] .hero-bottom {
+  justify-content: center;
+}
+
+/* Een rustig, persoonlijk openingsbeeld met een subtiele piste. */
+
+.opening[data-concept="portrait"] h1 {
+  position: relative;
+  z-index: 1;
+}
+
+.opening[data-concept="portrait"] .hero-bottom {
+  z-index: 2;
+}
+.opening[data-concept="portrait"] .scroll-hint {
+  letter-spacing: var(--tracking-0-16-em);
+}
+.opening[data-concept="portrait"] .scroll-hint b {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-decoration);
+}
+@media (width < 48rem) {
+}
+/* Een persoonlijk briefje op het openingsbeeld. */
+@media (width >= 48rem) {
+  .project-row,
+  .project-row:last-child:nth-child(odd) {
+    --ticket-stub: clamp(
+      var(--size-step-150),
+      calc(
+        (
+            var(--ratio-step-100-percent) - calc(var(--spacing) * 7) -
+              var(--size-step-145) - calc(var(--spacing) * 14)
+          ) *
+          0.241
+      ),
+      var(--size-step-9999)
+    );
+  }
+  .project-row:before {
+    right: calc(var(--ticket-stub) - var(--size-step-10));
+  }
+}
+/* Eerst trekt de bezoeker het strookje los, dan valt het weg. */
+.project-button.tearing {
+  transform-origin: top left;
+  pointer-events: none;
+}
+.project-button.tearing:after {
+  animation: ticket-perforation 0.45s ease-out forwards;
+}
+@keyframes ticket-perforation {
+  0%,
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
+@media (width < 48rem) {
+  .project-row {
+    --ticket-seam: calc(
+      var(--size-step-10) + var(--size-step-1-5-em) + calc(var(--spacing) * 9)
+    );
+  }
+  .project-row:before {
+    top: auto;
+  }
+}
+/* Achter de afscheurbare strook blijft de paginakleur zichtbaar. */
+.project-row .project-thumb,
+.project-row .project-name > div,
+.project-row .project-desc {
+  z-index: 1;
+}
+.project-row .project-button {
+  z-index: 2;
+}
+@media (width < 48rem) {
+  .project-row {
+    background-image: linear-gradient(
+      to bottom,
+      var(--surface) 0,
+      var(--surface)
+        calc(
+          var(--ratio-step-100-percent) -
+            var(--ticket-seam, var(--size-step-70))
+        ),
+      transparent
+        calc(
+          var(--ratio-step-100-percent) -
+            var(--ticket-seam, var(--size-step-70))
+        )
+    );
+  }
+}
+/* Het ticket behoudt zijn vlak; alleen bij het afscheuren wordt de strook vrijgemaakt. */
+.project-row.ticket-tearing:before {
+  z-index: 3;
+}
+.project-button.tearing {
+  z-index: 4;
+}
+/* Ticket en afscheurstrook hebben elk hun eigen rand en achtergrond. */
+.project-row,
+.project-row:hover,
+.project-row.ticket-tearing,
+.project-row.ticket-tearing:hover {
+  --stub-width: max(
+    var(--size-step-150),
+    calc(
+      (
+          var(--ratio-step-100-percent) - calc(var(--spacing) * 7) -
+            var(--size-step-145) - calc(var(--spacing) * 14)
+        ) *
+        0.241
+    )
+  );
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  isolation: isolate;
+  box-shadow: none;
+}
+.project-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  right: var(--stub-width);
+  width: auto;
+  height: auto;
+  border: var(--size-step-1) solid var(--primary);
+  border-right: 0;
+  background: var(--surface);
+}
+.project-button {
+  position: relative;
+  z-index: 1;
+  border: var(--size-step-1) solid var(--primary);
+  background-color: var(--tint);
+  box-shadow: 0 var(--size-step-6) calc(var(--spacing) * 4)
+    var(--color-dark-teal-opacity-7-1);
+  transform-origin: top left;
+}
+@media (width < 48rem) {
+  .project-row,
+  .project-row:hover,
+  .project-row.ticket-tearing,
+  .project-row.ticket-tearing:hover {
+    --stub-height: var(--measured-stub-height, var(--size-step-70));
+  }
+  .project-row::before {
+    right: 0;
+    bottom: var(--stub-height);
+    border: var(--size-step-1) solid var(--primary);
+    border-bottom: 0;
+  }
+  .project-button {
+    border: var(--size-step-1) solid var(--primary);
+    transform-origin: top center;
+  }
+}
+/* Houd de inhoud van het hoofddeel boven de ticketachtergrond tijdens het afscheuren. */
+.project-row.ticket-tearing .project-name > div,
+.project-row.ticket-tearing .project-thumb,
+.project-row.ticket-tearing .project-desc {
+  position: relative;
+  z-index: 5;
+  visibility: visible;
+  opacity: 1;
+}
+.project-row.ticket-tearing .project-button {
+  z-index: 6;
+}
+/* Gedrukte ticketdetails. */
+.project-row::before {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0,
+    transparent var(--size-step-3),
+    color-mix(in srgb, var(--text) var(--ratio-step-2-percent), transparent)
+      calc(var(--spacing) * 1)
+  );
+  box-shadow: var(--shadow-ticket-paper);
+}
+.project-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  letter-spacing: var(--tracking-0-13-em);
+}
+.project-button:after {
+  content: "";
+  display: block;
+  margin: var(--space-none);
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 var(--size-step-1),
+    transparent var(--size-step-1) var(--size-step-3),
+    currentColor var(--size-step-3) var(--size-step-5),
+    transparent var(--size-step-5) var(--size-step-7),
+    currentColor var(--size-step-7) calc(var(--spacing) * 2),
+    transparent calc(var(--spacing) * 2) var(--size-step-11)
+  );
+}
+.project-button .ticket-label {
+  display: block;
+  transform: none;
+  white-space: nowrap;
+  margin: var(--space-none);
+}
+@media (width < 48rem) {
+  .project-button {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .project-button .ticket-label {
+    transform: none;
+    margin: var(--space-none);
+  }
+  .project-button .ticket-label br {
+    display: none;
+  }
+}
+.project-button {
+  gap: calc(var(--spacing) * 8);
+}
+@media (width < 48rem) {
+  .project-button {
+    gap: calc(var(--spacing) * 6);
+  }
+}
+/* Perforatie langs de afscheurrand. */
+.project-button {
+  background-image: none;
+  border-left: var(--size-step-3) dotted var(--primary);
+}
+@media (width < 48rem) {
+  .project-button {
+    background-image: none;
+    border-left: 0;
+    border-top: var(--size-step-3) dotted var(--primary);
+  }
+}
+/* Elk ticket krijgt een eigen decoratief barcodepatroon. */
+.project-button:after {
+  width: var(--size-step-62);
+  height: var(--size-step-30);
+  opacity: 0.72;
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 var(--size-step-2),
+    transparent var(--size-step-2) var(--size-step-3),
+    currentColor var(--size-step-3) calc(var(--spacing) * 1),
+    transparent calc(var(--spacing) * 1) var(--size-step-7),
+    currentColor var(--size-step-7) var(--size-step-10),
+    transparent var(--size-step-10) calc(var(--spacing) * 3),
+    currentColor calc(var(--spacing) * 3) var(--size-step-13),
+    transparent var(--size-step-13) var(--size-step-15),
+    currentColor var(--size-step-15) var(--size-step-17),
+    transparent var(--size-step-17) calc(var(--spacing) * 5),
+    currentColor calc(var(--spacing) * 5) var(--size-step-21),
+    transparent var(--size-step-21) var(--size-step-23)
+  );
+}
+.project-row:nth-child(2) .project-button:after {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 var(--size-step-1),
+    transparent var(--size-step-1) var(--size-step-3),
+    currentColor var(--size-step-3) var(--size-step-6),
+    transparent var(--size-step-6) var(--size-step-7),
+    currentColor var(--size-step-7) var(--size-step-9),
+    transparent var(--size-step-9) calc(var(--spacing) * 3),
+    currentColor calc(var(--spacing) * 3) var(--size-step-13),
+    transparent var(--size-step-13) var(--size-step-15),
+    currentColor var(--size-step-15) var(--size-step-19),
+    transparent var(--size-step-19) var(--size-step-21),
+    currentColor var(--size-step-21) var(--size-step-22),
+    transparent var(--size-step-22) calc(var(--spacing) * 6)
+  );
+}
+.project-row:nth-child(3) .project-button:after {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 var(--size-step-3),
+    transparent var(--size-step-3) calc(var(--spacing) * 1),
+    currentColor calc(var(--spacing) * 1) var(--size-step-5),
+    transparent var(--size-step-5) calc(var(--spacing) * 2),
+    currentColor calc(var(--spacing) * 2) var(--size-step-10),
+    transparent var(--size-step-10) calc(var(--spacing) * 3),
+    currentColor calc(var(--spacing) * 3) calc(var(--spacing) * 4),
+    transparent calc(var(--spacing) * 4) var(--size-step-18),
+    currentColor var(--size-step-18) var(--size-step-19),
+    transparent var(--size-step-19) var(--size-step-22)
+  );
+}
+.project-row:nth-child(4) .project-button:after {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 var(--size-step-2),
+    transparent var(--size-step-2) calc(var(--spacing) * 1),
+    currentColor calc(var(--spacing) * 1) var(--size-step-7),
+    transparent var(--size-step-7) var(--size-step-9),
+    currentColor var(--size-step-9) var(--size-step-10),
+    transparent var(--size-step-10) var(--size-step-11),
+    currentColor var(--size-step-11) var(--size-step-15),
+    transparent var(--size-step-15) var(--size-step-18),
+    currentColor var(--size-step-18) calc(var(--spacing) * 5),
+    transparent calc(var(--spacing) * 5) var(--size-step-23)
+  );
+}
+.project-row:nth-child(5) .project-button:after {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 var(--size-step-1),
+    transparent var(--size-step-1) var(--size-step-2),
+    currentColor var(--size-step-2) var(--size-step-5),
+    transparent var(--size-step-5) calc(var(--spacing) * 2),
+    currentColor calc(var(--spacing) * 2) var(--size-step-9),
+    transparent var(--size-step-9) var(--size-step-11),
+    currentColor var(--size-step-11) var(--size-step-13),
+    transparent var(--size-step-13) var(--size-step-14),
+    currentColor var(--size-step-14) var(--size-step-18),
+    transparent var(--size-step-18) var(--size-step-21)
+  );
+}
+@media (width < 48rem) {
+  .project-button:after {
+    width: var(--size-step-55);
+    height: var(--size-step-23);
+  }
+}
+/* Een stabiele ticketanimatie voor brede en smalle schermen. */
+.project-row,
+.project-row:last-child:nth-child(odd) {
+  will-change: transform, opacity;
+}
+.project-button {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.project-button.tearing {
+  animation: ticket-detach-responsive 0.75s cubic-bezier(0.25, 0.55, 0.35, 1)
+    forwards;
+}
+.project-row.ticket-tearing .project-name > div,
+.project-row.ticket-tearing .project-thumb,
+.project-row.ticket-tearing .project-desc {
+  transform: none;
+}
+@keyframes ticket-detach-responsive {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0);
+    opacity: 1;
+  }
+  30% {
+    transform: translate3d(var(--size-step-3), var(--size-step-neg-2), 0)
+      rotate(1deg);
+    opacity: 1;
+  }
+  60% {
+    transform: translate3d(
+        calc(var(--spacing) * 3),
+        calc(var(--spacing) * 1),
+        0
+      )
+      rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(var(--spacing) * 12), var(--size-step-45), 0)
+      rotate(12deg);
+    opacity: 0;
+  }
+}
+@media (width < 48rem) {
+  .project-button.tearing {
+    animation-name: ticket-detach-mobile;
+    transform-origin: top center;
+  }
+  @keyframes ticket-detach-mobile {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0);
+      opacity: 1;
+    }
+    35% {
+      transform: translate3d(0, calc(var(--spacing) * 1), 0) rotate(0.5deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(
+          calc(var(--spacing) * 3),
+          calc(var(--spacing) * 12),
+          0
+        )
+        rotate(5deg);
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-row,
+  .project-row:hover,
+  .project-row:last-child:nth-child(odd) {
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto;
+  }
+  .project-button.tearing {
+    animation: none;
+  }
+}
+/* Bewegende ticketdelen mogen buiten de inhoudskolom blijven tekenen. */
+.project-row {
+  overflow: visible;
+  clip-path: none;
+}
+.project-gallery h2 {
+  font-size: clamp(
+    var(--font-size-2-4-rem),
+    var(--font-size-4-vw),
+    var(--font-size-4-rem)
+  );
+  line-height: 1;
+}
+.project-gallery h2 em {
+  color: var(--primary);
+}
+/* Afbeeldingen behouden hun eigen vorm zonder witte achtergrond. */
+/* Grote beelden zoals in het voorbeeld. */
+/* Een samenhangende, zachte afronding doorheen het portfolio. */
+.project-row::before {
+  border-radius: var(--radius-ticket) 0 0 var(--radius-ticket);
+}
+.project-button {
+  border-radius: 0 var(--radius-ticket) var(--radius-ticket) 0;
+}
+.project-thumb {
+  border-radius: var(--size-step-10);
+}
+dialog {
+  border-radius: var(--size-step-14);
+}
+@media (width < 48rem) {
+  .project-row::before {
+    border-radius: var(--radius-ticket) var(--radius-ticket) 0 0;
+  }
+  .project-button {
+    border-radius: 0 0 var(--radius-ticket) var(--radius-ticket);
+  }
+}
+.project-page {
+  animation: project-enter 0.4s ease both;
+}
+.project-page.project-exit-next {
+  animation: project-out-next 0.26s ease both;
+}
+.project-page.project-exit-previous {
+  animation: project-out-previous 0.26s ease both;
+}
+@keyframes project-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--spacing) * 3));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes project-out-next {
+  to {
+    opacity: 0;
+    transform: translateX(var(--size-step-neg-22));
+  }
+}
+@keyframes project-out-previous {
+  to {
+    opacity: 0;
+    transform: translateX(var(--size-step-22));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-page,
+  .project-page.project-exit-next,
+  .project-page.project-exit-previous {
+    animation: none;
+  }
+}
+nav a[href="index.html#projecten"] {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+nav a[href="index.html#projecten"] svg {
+  width: var(--size-step-17);
+  height: var(--size-step-17);
+  flex: none;
+}
+/* Houd tickets leesbaar en evenwichtig op brede schermen. */
+/* Twee compacte tickets naast elkaar op zeer brede schermen. */
+@media (width >= 96rem) {
+  .project-row,
+  .project-row:last-child:nth-child(odd) {
+    grid-column: auto;
+    grid-template-columns:
+      minmax(var(--size-step-125), var(--ratio-step-30-percent))
+      minmax(0, 1fr) minmax(var(--size-step-110), var(--ratio-step-22-percent));
+    gap: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+    min-height: calc(var(--spacing) * 45);
+    padding-left: calc(var(--spacing) * 6) !important;
+  }
+  .project-row .project-thumb,
+  .project-row:last-child:nth-child(odd) .project-thumb {
+    width: var(--ratio-step-100-percent);
+    height: auto;
+  }
+  .project-row .project-name small {
+    font-size: var(--font-size-11);
+  }
+  .project-row .project-desc {
+    font-size: var(--font-size-12);
+  }
+  .project-row .project-button {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+}
+/* Een eigen accent per project, binnen dezelfde portfoliostijl. */
+/* Projectkleuren op de tickets; tekst blijft contrastrijk. */
+.project-row:nth-child(1) {
+  --ticket-color: var(--color-accent);
+  --ticket-paper: var(--color-border);
+  --ticket-ink: var(--color-text);
+  --ticket-stub-ink: var(--color-surface);
+}
+.project-row:nth-child(2) {
+  --ticket-color: var(--color-brand);
+  --ticket-paper: var(--color-page);
+  --ticket-ink: var(--color-text);
+  --ticket-stub-ink: var(--color-surface);
+}
+.project-row:nth-child(3) {
+  --ticket-color: var(--color-green);
+  --ticket-paper: var(--color-surface);
+  --ticket-ink: var(--color-text);
+  --ticket-stub-ink: var(--color-text);
+}
+.project-row:nth-child(4) {
+  --ticket-color: var(--color-aqua);
+  --ticket-paper: var(--color-page);
+  --ticket-ink: var(--color-dark-border);
+  --ticket-stub-ink: var(--color-deep-teal);
+}
+.project-row:nth-child(5) {
+  --ticket-color: var(--color-aqua);
+  --ticket-paper: var(--color-page);
+  --ticket-ink: var(--color-dark-border);
+  --ticket-stub-ink: var(--color-text);
+}
+.project-row::before {
+  background-color: var(--ticket-paper);
+  border-color: var(--ticket-color);
+}
+.project-row .project-desc {
+  color: var(--ticket-ink);
+}
+.project-row .project-name small {
+  color: var(--ticket-ink);
+}
+.project-row .project-button,
+.project-row .project-button:hover {
+  background-color: var(--ticket-color);
+  color: var(--ticket-stub-ink);
+  border-color: var(--ticket-ink);
+}
+.project-row:nth-child(4) .project-thumb {
+  border-color: var(--color-decoration);
+}
+.project-row:nth-child(5) .project-thumb {
+  border-color: var(--color-soft-coral);
+}
+.project-row .project-button:after {
+  color: var(--ticket-stub-ink);
+}
+/* De ticketvlakken delen dezelfde afmetingen, ook bij het laatste ticket. */
+.project-row:last-child:nth-child(odd)::before {
+  right: var(--stub-width);
+}
+@media (width < 48rem) {
+  .project-row:last-child:nth-child(odd)::before {
+    right: 0;
+  }
+}
+/* EcoRise volgt dezelfde ticketopmaak als de andere projecten. */
+.project-row:last-child:nth-child(odd) .project-thumb {
+  width: var(--ratio-step-100-percent);
+  height: auto;
+  max-width: none;
+  aspect-ratio: 16/10;
+  object-fit: contain;
+}
+@media (width >= 48rem) {
+  .project-row:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+@media (width >= 96rem) {
+  .project-row:last-child:nth-child(odd) .project-thumb {
+    width: var(--ratio-step-100-percent);
+  }
+}
+@media (width < 48rem) {
+  .project-row:last-child:nth-child(odd) {
+    grid-template-columns:
+      minmax(var(--size-step-105), var(--ratio-step-38-percent))
+      minmax(0, 1fr);
+  }
+}
+/* Laatste ticket gebruikt exact dezelfde vorm en kolommen. */
+.project-row:last-child:nth-child(odd) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.project-row:last-child:nth-child(odd)::before {
+  border: var(--size-step-1) solid var(--ticket-color);
+  border-right: 0;
+}
+@media (width >= 48rem) {
+  .project-row:last-child:nth-child(odd) {
+    grid-template-columns:
+      minmax(calc(var(--spacing) * 45), var(--size-step-230))
+      minmax(0, 1fr) minmax(var(--size-step-150), 0.52fr);
+  }
+  .project-row:last-child:nth-child(odd) .project-thumb {
+    width: var(--ratio-step-100-percent);
+    max-width: none;
+    aspect-ratio: 16/10;
+  }
+}
+@media (width >= 96rem) {
+  .project-row:last-child:nth-child(odd) {
+    grid-template-columns:
+      minmax(var(--size-step-125), var(--ratio-step-30-percent))
+      minmax(0, 1fr) minmax(var(--size-step-110), var(--ratio-step-22-percent));
+  }
+}
+@media (width < 48rem) {
+  .project-row:last-child:nth-child(odd)::before {
+    border: var(--size-step-1) solid var(--ticket-color);
+    border-bottom: 0;
+  }
+  .project-row:last-child:nth-child(odd) .project-thumb {
+    width: var(--ratio-step-100-percent);
+    max-width: none;
+  }
+}
+/* Projectkleuren op detailpagina’s, met leesbare tekstcontrasten. */
+.project-navigation > span:empty {
+  display: none;
+}
+/* Een losse verzameling foto’s met ruimte voor het landschap. */
+.timeline-item[hidden] {
+  display: none;
+}
+.project-button:not(.tearing) {
+  transition:
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.project-button:not(.tearing):hover,
+.project-button:not(.tearing):focus-visible {
+  filter: brightness(0.9);
+  box-shadow: 0 calc(var(--spacing) * 2) calc(var(--spacing) * 5)
+    var(--color-text-opacity-20);
+}
+.project-button:not(.tearing) .ticket-label {
+  transition: transform 0.2s ease;
+}
+.project-button:not(.tearing):hover .ticket-label,
+.project-button:not(.tearing):focus-visible .ticket-label {
+  transform: scale(1.08);
+}
+@media (width < 48rem) {
+  .project-button:not(.tearing):hover .ticket-label,
+  .project-button:not(.tearing):focus-visible .ticket-label {
+    transform: scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-button:not(.tearing),
+  .project-button:not(.tearing) .ticket-label {
+    transition: none;
+  }
+}
+.project-list[data-ticket-style="portfolio"] .project-row .project-thumb {
+  border-color: var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.brand img {
+  display: block;
+  width: auto;
+  height: var(--size-step-45);
+  max-width: var(--size-step-130);
+  object-fit: contain;
+}
+.menu-toggle {
+  display: none;
+}
+.menu-toggle img {
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
+}
+@media (width < 48rem) {
+  .topbar {
+    height: calc(var(--spacing) * 16);
+    min-height: calc(var(--spacing) * 16);
+    flex-wrap: nowrap;
+    gap: calc(var(--spacing) * 3);
+    padding: calc(var(--spacing) * 2) var(--ratio-step-5-percent);
+  }
+  .brand {
+    margin-right: auto;
+  }
+  .brand img {
+    height: var(--size-step-42);
+  }
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: calc(var(--spacing) * 1);
+    width: calc(var(--spacing) * 10);
+    height: calc(var(--spacing) * 10);
+    padding: calc(var(--spacing) * 2);
+    color: var(--text);
+  }
+  .topbar #main-nav {
+    display: none;
+    position: absolute;
+    top: calc(var(--spacing) * 16);
+    left: 0;
+    right: 0;
+    width: var(--ratio-step-100-percent);
+    padding: calc(var(--spacing) * 3) var(--ratio-step-5-percent)
+      calc(var(--spacing) * 6);
+    overflow: visible;
+    background: var(--bg);
+    border-bottom: var(--size-step-1) solid var(--line);
+    box-shadow: 0 calc(var(--spacing) * 3) calc(var(--spacing) * 5)
+      var(--color-text-opacity-8-2);
+  }
+  .topbar #main-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-none);
+  }
+  .topbar #main-nav a {
+    font-size: var(--font-size-14);
+  }
+  .sticky {
+    top: calc(var(--spacing) * 16);
+    height: calc(var(--size-step-100-vh) - calc(var(--spacing) * 16));
+  }
+}
+.project-list[data-ticket-style="portfolio"] .project-row:nth-child(n) {
+  --ticket-color: var(--color-ticket-stub);
+  --ticket-paper: var(--color-ticket-paper);
+  --ticket-ink: var(--color-ticket-text);
+  --ticket-stub-ink: var(--color-ticket-stub-text);
+}
+.project-list[data-ticket-style="portfolio"] .project-row .project-name small {
+  color: var(--color-ticket-metadata);
+}
+/* Tekstkleur voor intro en contact. */
+.opening,
+.opening[data-concept="portrait"] .opening-stage {
+  color: var(--color-text);
+}
+
+.opening[data-concept="portrait"] h1 em {
+  color: var(--color-brand);
+}
+.opening[data-concept="portrait"] .scroll-hint {
+  color: var(--color-text-muted);
+}
+/* Compactere overgangen tussen de onderdelen van de hoofdpagina. */
+.opening {
+  height: var(--size-step-170-vh);
+}
+@media (width < 48rem) {
+  .opening {
+    height: var(--size-step-150-vh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    height: auto;
+  }
+}
+.opening[data-example] .opening-stage {
+  color: var(--color-text);
+}
+
+.opening[data-example] h1 {
+  grid-column: 1;
+  font-size: clamp(
+    var(--font-size-4-5-rem),
+    var(--font-size-8-vw),
+    var(--font-size-8-rem)
+  );
+  line-height: 1;
+}
+.opening[data-example] h1 em {
+  color: var(--color-brand);
+}
+.opening[data-example] .hero-bottom {
+  justify-content: center;
+  left: var(--ratio-step-8-percent);
+  right: var(--ratio-step-8-percent);
+}
+.opening[data-example] .scroll-hint {
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.intro-mountain:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-page) var(--ratio-step-4-percent),
+    var(--color-page-opacity-91) var(--ratio-step-40-percent),
+    var(--color-page-opacity-25-1) var(--ratio-step-100-percent)
+  );
+}
+@media (width < 48rem) {
+  .opening[data-example] h1 {
+    font-size: clamp(
+      var(--font-size-3-8-rem),
+      var(--font-size-15-vw),
+      var(--font-size-5-5-rem)
+    );
+  }
+  .intro-mountain:after {
+    background: linear-gradient(
+      var(--color-contact-surface) var(--ratio-step-0-percent),
+      var(--color-page-opacity-80) var(--ratio-step-45-percent),
+      var(--color-page-opacity-12-5) var(--ratio-step-100-percent)
+    );
+  }
+  .opening[data-example] .hero-bottom {
+    bottom: calc(var(--spacing) * 2);
+  }
+  .opening[data-example] .scroll-hint {
+    font-size: var(--font-size-8);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-mountain img {
+    transform: none;
+  }
+}
+/* Verdere uitwerking van de affiche en het bergpad. */
+.opening[data-example="mountain"] .intro-mountain:after {
+  background: linear-gradient(
+    90deg,
+    var(--color-page) var(--ratio-step-0-percent),
+    var(--color-page-opacity-91) var(--ratio-step-34-percent),
+    var(--color-page-opacity-60) var(--ratio-step-52-percent),
+    var(--color-page-opacity-10-2) var(--ratio-step-100-percent)
+  );
+}
+
+@media (width < 48rem) {
+  .opening[data-example="mountain"] .intro-mountain:after {
+    background: linear-gradient(
+      var(--color-page-opacity-94-9) var(--ratio-step-0-percent),
+      var(--color-page-opacity-85-1) var(--ratio-step-35-percent),
+      var(--color-page-opacity-34-9) var(--ratio-step-75-percent),
+      var(--color-page-opacity-0) var(--ratio-step-100-percent)
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening[data-example="mountain"] .intro-mountain img {
+    transform: none;
+  }
+}
+.mountain-wayfinder {
+  display: none;
+}
+.opening[data-example="mountain"] .mountain-wayfinder {
+  position: absolute;
+  z-index: 5;
+  right: var(--ratio-step-9-percent);
+  top: var(--ratio-step-20-percent);
+  bottom: var(--ratio-step-16-percent);
+  width: min(var(--size-step-230), var(--size-step-25-vw));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: calc(var(--spacing) * 3);
+}
+.mountain-wayfinder:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: var(--ratio-step-neg-12-percent);
+  left: var(--ratio-step-50-percent);
+  width: var(--size-step-14);
+  transform: translateX(var(--ratio-step-neg-50-percent));
+  border-radius: calc(var(--spacing) * 1) calc(var(--spacing) * 1) 0 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 var(--size-step-3),
+      var(--color-deep-teal-opacity-12-5) var(--size-step-3)
+        calc(var(--spacing) * 1),
+      transparent calc(var(--spacing) * 1) var(--size-step-7)
+    ),
+    linear-gradient(
+      90deg,
+      var(--color-brand),
+      var(--color-dark-teal) var(--ratio-step-65-percent),
+      var(--color-deep-teal)
+    );
+  box-shadow:
+    var(--size-step-3) calc(var(--spacing) * 1) var(--size-step-6)
+      var(--color-text-opacity-25-1),
+    inset var(--size-step-2) 0 var(--color-surface-opacity-14-1);
+}
+.mountain-wayfinder a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ratio-step-100-percent);
+  min-height: calc(var(--spacing) * 11);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 6)
+    calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  background: var(--color-brand);
+  background-image:
+    repeating-linear-gradient(
+      177deg,
+      transparent 0 var(--size-step-5),
+      var(--color-deep-teal-opacity-9-4) var(--size-step-6),
+      transparent var(--size-step-7) calc(var(--spacing) * 3),
+      var(--color-surface-opacity-7-1) var(--size-step-13),
+      transparent var(--size-step-14) var(--size-step-19)
+    ),
+    radial-gradient(
+      ellipse at var(--ratio-step-24-percent) var(--ratio-step-35-percent),
+      transparent 0 var(--ratio-step-18-percent),
+      var(--color-deep-teal-opacity-9-4) var(--ratio-step-19-percent)
+        var(--ratio-step-20-percent),
+      transparent var(--ratio-step-21-percent)
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-surface-opacity-14-1),
+      transparent var(--ratio-step-38-percent),
+      var(--color-deep-teal-opacity-20-8)
+    );
+  box-shadow:
+    inset 0 var(--size-step-2) var(--color-surface-opacity-22),
+    inset 0 var(--size-step-neg-4) var(--color-deep-teal-opacity-27-1);
+  color: var(--color-surface);
+  text-decoration: none;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-wayfinder);
+  clip-path: polygon(
+    0 0,
+    var(--ratio-step-88-percent) 0,
+    var(--ratio-step-100-percent) var(--ratio-step-50-percent),
+    var(--ratio-step-88-percent) var(--ratio-step-100-percent),
+    0 var(--ratio-step-100-percent),
+    var(--ratio-step-3-percent) var(--ratio-step-50-percent)
+  );
+  filter: drop-shadow(
+    0 var(--size-step-5) var(--size-step-3) var(--color-text-opacity-33-3)
+  );
+  transform: rotate(-3deg);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.mountain-wayfinder a:nth-child(even) {
+  clip-path: polygon(
+    var(--ratio-step-12-percent) 0,
+    var(--ratio-step-100-percent) 0,
+    var(--ratio-step-97-percent) var(--ratio-step-50-percent),
+    var(--ratio-step-100-percent) var(--ratio-step-100-percent),
+    var(--ratio-step-12-percent) var(--ratio-step-100-percent),
+    0 var(--ratio-step-50-percent)
+  );
+  background-color: var(--color-accent);
+  transform: rotate(3deg);
+}
+.mountain-wayfinder a:hover,
+.mountain-wayfinder a:focus-visible {
+  background-color: var(--color-tint);
+  color: var(--color-deep-teal);
+  transform: rotate(0) translateY(var(--size-step-neg-3));
+  filter: drop-shadow(
+    0 var(--size-step-5) var(--size-step-5) var(--color-text-opacity-33-3)
+  );
+}
+.mountain-wayfinder a:nth-child(even):hover,
+.mountain-wayfinder a:nth-child(even):focus-visible {
+  background-color: color-mix(
+    in srgb,
+    var(--color-decoration) var(--ratio-step-40-percent),
+    var(--color-page)
+  );
+  color: var(--color-text);
+}
+.mountain-wayfinder a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: var(--size-step-2);
+  text-underline-offset: calc(var(--spacing) * 1);
+}
+@media (width < 48rem) {
+  .opening[data-example="mountain"] .mountain-wayfinder {
+    top: var(--ratio-step-48-percent);
+    bottom: var(--ratio-step-12-percent);
+    right: var(--ratio-step-7-percent);
+    width: var(--size-step-150);
+    gap: calc(var(--spacing) * 2);
+  }
+  .mountain-wayfinder a {
+    min-height: calc(var(--spacing) * 12);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    font-size: var(--font-size-10);
+  }
+  .mountain-wayfinder:before {
+    width: var(--size-step-9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mountain-wayfinder a {
+    transition: none;
+  }
+}
+.opening[data-example="mountain"] .mountain-wayfinder:before {
+  bottom: calc(
+    -1 * (var(--size-step-100-svh) - calc(var(--spacing) * 18)) * 0.16 -
+      var(--size-step-2)
+  );
+}
+@media (width < 48rem) {
+  .opening[data-example="mountain"] .mountain-wayfinder:before {
+    bottom: calc(
+      -1 * (var(--size-step-100-svh) - calc(var(--spacing) * 16)) * 0.12 -
+        var(--size-step-2)
+    );
+  }
+}
+.opening[data-example="mountain"] .intro-mountain img {
+  transform: none;
+  object-position: center bottom;
+}
+.opening[data-example="mountain"] .intro-mountain {
+  overflow: hidden;
+}
+
+/* Bergpad schuift direct mee met de pagina, zonder extra scrollruimte. */
+
+/* De intro vult het scherm onder de navigatie en beweegt meteen mee. */
+.opening[data-example],
+.opening[data-example="mountain"] {
+  height: var(--size-step-100-svh);
+  min-height: 0;
+  padding-top: calc(var(--spacing) * 18);
+}
+.opening[data-example] .opening-stage,
+.opening[data-example="mountain"] .opening-stage {
+  position: relative;
+  top: auto;
+  height: var(--ratio-step-100-percent);
+}
+@media (width < 48rem) {
+  .opening[data-example],
+  .opening[data-example="mountain"] {
+    height: var(--size-step-100-svh);
+    padding-top: calc(var(--spacing) * 16);
+  }
+}
+
+/* De wegwijzer volgt de sectie en krijgt geen eigen scrolgebied op mobiel. */
+@media (width < 48rem) {
+  .opening[data-example="mountain"] .opening-stage {
+    overflow: clip;
+  }
+  .opening[data-example="mountain"] .mountain-wayfinder {
+    overflow: visible;
+    overscroll-behavior: auto;
+    padding: var(--space-none);
+  }
+}
+
+/* Signika is het gekozen lettertype voor de titels. */
+:is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading) !important;
+  font-weight: var(--font-weight-bold);
+}
+
+/* Ook accenten binnen titels krijgen dezelfde zwarte kleur. */
+:is(h1, h2, h3, h4, h5, h6),
+:is(h1, h2, h3, h4, h5, h6) * {
+  color: var(--color-heading) !important;
+}
+
+/* Woorden binnen een titel volgen dezelfde typografie als de titel zelf. */
+:is(h1, h2, h3, h4, h5, h6) :is(em, i, span, strong) {
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+#intro .opening-content h1 .intro-first-name {
+  color: var(--primary) !important;
+}
+
+/* Naam naast het logo en de actieve sectie in de hoofdnavigatie. */
+.topbar .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-navigation-brand);
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.topbar .brand .brand-name {
+  color: var(--color-navigation-brand);
+  font: var(--font-weight-bold) var(--font-size-15)/1.2 var(--font-body);
+  white-space: nowrap;
+  letter-spacing: var(--tracking-0);
+}
+.topbar #main-nav {
+  gap: clamp(
+    calc(var(--spacing) * 3),
+    var(--space-step-1-5-vw),
+    calc(var(--spacing) * 6)
+  );
+}
+.topbar #main-nav a {
+  position: relative;
+  padding: var(--space-navigation-link-block) var(--space-none);
+  color: var(--color-navigation-link);
+  transition: color 0.2s ease;
+}
+.topbar #main-nav a:hover,
+.topbar #main-nav a[aria-current="location"] {
+  color: var(--color-navigation-link-active);
+}
+.topbar #main-nav a[aria-current="location"] > span {
+  position: relative;
+}
+.topbar #main-nav a[aria-current="location"] > span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--spacing) * -2);
+  height: var(--size-navigation-active-indicator);
+  border-radius: calc(var(--spacing) * 1);
+  background: var(--color-navigation-active-indicator);
+  pointer-events: none;
+}
+@media (width < 48rem) {
+  .topbar .brand {
+    gap: calc(var(--spacing) * 2);
+  }
+  .topbar .brand .brand-name {
+    font-size: var(--font-size-14);
+  }
+  .topbar #main-nav {
+    gap: var(--space-none);
+  }
+  .topbar #main-nav a {
+    padding: calc(var(--spacing) * 3) var(--space-none);
+    align-self: flex-start;
+    width: fit-content;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar #main-nav a {
+    transition: none;
+  }
+}
+
+/* Landschap 3: directe contactgegevens naast de sociale kanalen. */
+.contact-phone-status:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  position: fixed;
+  z-index: 1000;
+  top: calc(var(--spacing) * 4);
+  right: calc(var(--spacing) * 4);
+  width: max-content;
+  max-width: calc(var(--size-step-100-vw) - calc(var(--spacing) * 8));
+  margin: var(--space-none);
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+  border: var(--size-step-1) solid var(--line);
+  border-radius: calc(var(--spacing) * 3);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 calc(var(--spacing) * 2) calc(var(--spacing) * 6)
+    var(--color-text-opacity-15-7);
+  text-align: left;
+}
+.contact-phone-dismiss:focus-visible {
+  outline: var(--size-step-3) solid var(--accent);
+  outline-offset: var(--size-step-2);
+}
+
+/* Losse bloemen in de marges, geïnspireerd op het introlandschap. */
+.section-flower {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--spacing) * 2);
+  right: 0;
+  width: clamp(
+    calc(var(--spacing) * 14),
+    var(--size-step-7-vw),
+    calc(var(--spacing) * 26)
+  );
+  height: auto;
+  pointer-events: none;
+}
+.section-flower.flower-left {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+#over > .section-flower {
+  right: var(--ratio-step-14-percent);
+  top: calc(var(--spacing) * 6);
+}
+@media (width < 48rem) {
+  .section-flower {
+    width: calc(var(--spacing) * 12);
+    top: 0;
+  }
+  .section-flower.flower-left {
+    left: auto;
+    right: 0;
+  }
+  #over > .section-flower {
+    right: var(--ratio-step-8-percent);
+    top: 0;
+  }
+}
+
+/* Aanraakvlakken en compacte weergave op kleine schermen. */
+.contact-heading-shadow {
+  text-shadow: 0 var(--size-step-1) var(--size-step-5)
+    var(--color-surface-opacity-50-2);
+}
+@media (width < 40rem) {
+  .project-list .project-row,
+  .project-list .project-row:last-child:nth-child(odd) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "description" "stub";
+  }
+  .project-list .project-thumb {
+    display: none;
+  }
+  .project-list .project-name > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+/* Zonder JavaScript blijven navigatie, vaardigheden en projectlinks bruikbaar. */
+.no-js .skills-flowers > .flowers-categories,
+.no-js .skills-flowers > .flowers-intro,
+.no-js .parcours-switch,
+.no-js .skills-flowers .flowers-layout,
+.no-js .contact-phone-trigger {
+  display: none;
+}
+@media (width < 48rem) {
+  .no-js .menu-toggle {
+    display: none;
+  }
+  .no-js .topbar {
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .no-js .topbar #main-nav {
+    display: flex;
+    position: static;
+    flex-wrap: wrap;
+    padding: 0;
+    box-shadow: none;
+    border: 0;
+  }
+}
+
+.contact-landscape-image {
+  object-position: center var(--position-contact-landscape);
+}
+.contact-landscape-overlay {
+  background: linear-gradient(
+    to bottom,
+    var(--color-pale-mist-opacity-85-1) 0%,
+    var(--color-pale-mist-opacity-79-2) 30%,
+    var(--color-pale-mist-opacity-60-4) 55%,
+    var(--color-deep-teal-opacity-8-2) 100%
+  );
+}
+
+@media (width >= 64rem) {
+  .timeline-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(
+        var(--size-step-260),
+        var(--ratio-timeline-detail)
+      );
+  }
+}
+noscript a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--size-control-min);
+  min-height: var(--size-control-min);
+}
+/* Laat de richting op smalle schermen op twee regels passen. */
+/* Grotere tekst voor de compacte onderdelen en toegankelijke contactmeldingen. */
+.project-button .ticket-label {
+  font-size: var(--font-size-compact-control);
+}
+.mountain-wayfinder a {
+  font-size: var(--font-size-compact-control);
+}
+.contact-phone-fallback:not([hidden]) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--size-control-min);
+  margin-top: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2);
+  border: var(--size-step-1) solid var(--line);
+  border-radius: calc(var(--spacing) * 2);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.contact-phone-fallback:focus-visible {
+  outline: var(--size-step-3) solid var(--color-control-focus);
+  outline-offset: var(--size-step-2);
+}

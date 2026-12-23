@@ -7,7 +7,7 @@
       name="description"
       content="Het portfolio van Amélie Hermans, student Application Development."
     />
-    <title>Amélie Hermans — Portfolio</title>
+    <title>Amélie Hermans</title>
     <link rel="icon" href="favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,21 +15,22 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Signika:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="tailwind.css?v=21" />
-    <link rel="stylesheet" href="components.css?v=3" />
-    <link rel="stylesheet" href="style.css?v=30" />
-    <link rel="stylesheet" href="skills-flowers.css?v=27" />
-    <link rel="stylesheet" href="ervaring-zijpaneel.css?v=3" />
-    <script defer src="script.js?v=14"></script>
+    <link rel="stylesheet" href="css/tailwind.css?v=22" />
+    <link rel="stylesheet" href="css/components.css?v=3" />
+    <link rel="stylesheet" href="css/style.css?v=30" />
+    <link rel="stylesheet" href="css/skills-flowers.css?v=27" />
+    <link rel="stylesheet" href="css/ervaring-zijpaneel.css?v=4" />
+    <script defer src="js/script.js?v=14"></script>
   </head>
   <body class="no-js">
-    <script defer src="skills-flowers.js?v=20"></script>
-    <script defer src="contact-card-extra.js?v=10"></script>
-    <script defer src="navigation-active.js"></script>
-    <script defer src="ervaring-zijpaneel.js?v=2"></script>
+    <script defer src="js/skills-flowers.js?v=20"></script>
+    <script defer src="js/contact-card-extra.js?v=10"></script>
+    <script defer src="js/navigation-active.js"></script>
+    <script defer src="js/ervaring-zijpaneel.js?v=3"></script>
     <header class="topbar ds-navigation">
       <a class="brand" href="#intro" aria-label="Amélie Hermans, naar intro"
-        ><img src="img/logo-transparant.png" alt="" /><span class="brand-name"
+        ><img src="img/logos/logo-transparant.png" alt="" /><span
+          class="brand-name"
           >Amélie Hermans</span
         ></a
       >
@@ -40,17 +41,23 @@
         aria-expanded="false"
         aria-controls="main-nav"
       >
-        <img src="img/menu.svg" alt="" />
+        <img src="img/svg/menu.svg" alt="" />
       </button>
       <nav id="main-nav" aria-label="Hoofdnavigatie">
-        <a href="#intro">Intro</a><a href="#projecten">Projecten</a
-        ><a href="#over">Over mij</a><a href="#skills">Skills</a
-        ><a href="#parcours">Educatie &amp; werk</a
-        ><a href="#contact">Contact</a
-        ><a class="nav-cv !rounded-control !border !border-solid !border-brand !bg-brand !px-4 !py-2 !text-on-brand hover:!bg-deep-teal focus-visible:!bg-deep-teal max-md:!mt-2 max-md:!py-3" href="cv.html">Bekijk cv</a>
+        <a href="#intro"><span>Intro</span></a
+        ><a href="#projecten"><span>Projecten</span></a
+        ><a href="#over"><span>Over mij</span></a
+        ><a href="#skills"><span>Skills</span></a
+        ><a href="#parcours"><span>Educatie &amp; werk</span></a
+        ><a href="#contact"><span>Contact</span></a
+        ><a
+          class="nav-cv !rounded-control !border !border-solid !border-brand !bg-brand !px-4 !py-2 !text-on-brand hover:!bg-deep-teal focus-visible:!bg-deep-teal max-md:!mt-2 max-md:!py-3"
+          href="paginas/cv.html"
+          >Bekijk cv</a
+        >
       </nav>
     </header>
-    <main>
+    <main class="flex flex-col">
       <!-- Intro -->
       <section
         class="opening relative"
@@ -72,13 +79,20 @@
               />
             </div>
           </div>
-          <div class="opening-content pointer-events-none absolute inset-0 z-3 m-0 grid grid-cols-2 grid-rows-[auto_auto_auto] content-center items-center justify-center gap-x-[var(--space-step-6-percent)] p-[var(--space-step-8-percent)] text-left transition-opacity duration-250 ease-[ease] max-md:flex max-md:flex-col max-md:items-start max-md:justify-start max-md:px-[var(--space-step-6-percent)] max-md:pb-12 max-md:pt-16">
-            <p class="hero-pre">Creativiteit in beweging</p>
-            <h1>
-              <span class="intro-first-name">Amélie</span><br /><em>Hermans</em>
-            </h1>
-            <p class="hero-sub">
+          <div
+            class="opening-content pointer-events-none absolute inset-0 z-3 m-0 grid grid-cols-2 grid-rows-[auto_auto_auto] content-center items-center justify-center gap-x-12 px-6 py-16 text-left transition-opacity duration-250 ease-in-out max-md:flex max-md:flex-col max-md:items-start max-md:justify-start md:px-12 md:py-0 lg:px-20 xl:px-28 2xl:px-36"
+          >
+            <p
+              class="col-start-1 m-0 mb-4 text-sm font-bold tracking-widest text-accent md:mb-6"
+            >
+              Creativiteit in beweging
+            </p>
+            <h1><span class="intro-first-name">Amélie</span><br />Hermans</h1>
+            <p
+              class="col-start-1 my-4 !mt-4 text-sm leading-relaxed text-text md:!mt-8 md:mb-0 md:border-l-2 md:border-accent md:pl-4"
+            >
               Student Toegepaste Informatica<br /><strong
+                class="font-medium text-text-muted"
                 >Application Development</strong
               >
             </p>
@@ -97,18 +111,24 @@
       </section>
       <!-- Projecten -->
       <section
-        class="about section relative scroll-mt-16 overflow-clip px-6 py-4 md:scroll-mt-18 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
+        class="relative scroll-mt-6 overflow-clip px-6 py-4 md:scroll-mt-18 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
         id="projecten"
       >
         <img
           class="section-flower flower-poppy"
-          src="img/bloem-klaproos.png"
+          src="img/bloemen/bloem-klaproos.png"
           alt=""
           aria-hidden="true"
         />
 
-        <div class="section-heading mb-10 md:mb-16 block">
-          <div><h2 class="!mt-6 !mb-0 text-section-title leading-none tracking-tight">Mijn projecten.</h2></div>
+        <div class="mb-4 block md:mb-6">
+          <div>
+            <h2
+              class="!mt-6 !mb-0 text-section-title leading-none tracking-tight"
+            >
+              Mijn projecten.
+            </h2>
+          </div>
           <p class="m-0 mt-4 text-base leading-relaxed text-text-muted">
             Projecten, elk met een eigen verhaal. Ontdek hoe ze tot stand kwamen
             en wat mijn bijdrage was.
@@ -116,11 +136,10 @@
         </div>
         <div
           id="project-list"
-          class="project-list mx-auto grid max-w-275 grid-cols-1 gap-6 overflow-visible border-0 pt-2 pb-6 2xl:max-w-362.5 2xl:grid-cols-2"
+          class="project-list mx-auto grid max-w-275 grid-cols-1 gap-6 overflow-visible border-0 pt-2 2xl:max-w-362.5 2xl:grid-cols-2"
           data-ticket-style="portfolio"
         >
-          <article class="project-row">
-
+          <article class="project-row relative grid items-center">
             <div class="project-name contents">
               <img
                 class="project-thumb"
@@ -128,15 +147,24 @@
                 alt=""
               />
               <div class="[grid-area:title] self-end">
-                <h3 class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide">Feest op Tafel</h3>
-                <small class="block text-sm !leading-[var(--leading-1-6)] !font-bold tracking-[var(--tracking-0-04-em)]">Webshop met betaalsysteem · 2026</small>
+                <h3
+                  class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide"
+                >
+                  Feest op Tafel
+                </h3>
+                <small
+                  class="block text-sm !leading-relaxed !font-bold tracking-wide"
+                  >Webshop met betaalsysteem · 2026</small
+                >
               </div>
             </div>
-            <p class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-[var(--size-step-38-ch)] self-start border-0 text-sm !leading-[var(--leading-1-55)] text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere">
+            <p
+              class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-xs self-start border-0 text-sm !leading-normal text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere"
+            >
               Een full-stack webshop voor samen genieten.
             </p>
             <a
-              href="feest-op-tafel.html"
+              href="paginas/feest-op-tafel.html"
               class="project-button no-underline"
               data-project-index="0"
               aria-label="Bekijk project Feest op Tafel"
@@ -147,8 +175,7 @@
               >
             </a>
           </article>
-          <article class="project-row">
-
+          <article class="project-row relative grid items-center">
             <div class="project-name contents">
               <img
                 class="project-thumb"
@@ -156,18 +183,25 @@
                 alt=""
               />
               <div class="[grid-area:title] self-end">
-                <h3 class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide">Chez Natalie</h3>
-                <small class="block text-sm !leading-[var(--leading-1-6)] !font-bold tracking-[var(--tracking-0-04-em)]"
+                <h3
+                  class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide"
+                >
+                  Chez Natalie
+                </h3>
+                <small
+                  class="block text-sm !leading-relaxed !font-bold tracking-wide"
                   >Analyse &amp; ontwerp voor een B&amp;B-applicatie ·
                   2025</small
                 >
               </div>
             </div>
-            <p class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-[var(--size-step-38-ch)] self-start border-0 text-sm !leading-[var(--leading-1-55)] text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere">
+            <p
+              class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-xs self-start border-0 text-sm !leading-normal text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere"
+            >
               Een doordacht plan voor een gastvrije applicatie.
             </p>
             <a
-              href="chez-natalie.html"
+              href="paginas/chez-natalie.html"
               class="project-button no-underline"
               data-project-index="1"
               aria-label="Bekijk project Chez Natalie"
@@ -178,8 +212,7 @@
               >
             </a>
           </article>
-          <article class="project-row">
-
+          <article class="project-row relative grid items-center">
             <div class="project-name contents">
               <img
                 class="project-thumb"
@@ -187,17 +220,24 @@
                 alt=""
               />
               <div class="[grid-area:title] self-end">
-                <h3 class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide">ClubKompas</h3>
-                <small class="block text-sm !leading-[var(--leading-1-6)] !font-bold tracking-[var(--tracking-0-04-em)]"
+                <h3
+                  class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide"
+                >
+                  ClubKompas
+                </h3>
+                <small
+                  class="block text-sm !leading-relaxed !font-bold tracking-wide"
                   >Platform voor sportclubbeheer en communicatie · 2025</small
                 >
               </div>
             </div>
-            <p class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-[var(--size-step-38-ch)] self-start border-0 text-sm !leading-[var(--leading-1-55)] text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere">
+            <p
+              class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-xs self-start border-0 text-sm !leading-normal text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere"
+            >
               Administratie en communicatie op één plek.
             </p>
             <a
-              href="clubkompas.html"
+              href="paginas/clubkompas.html"
               class="project-button no-underline"
               data-project-index="2"
               aria-label="Bekijk project ClubKompas"
@@ -208,8 +248,7 @@
               >
             </a>
           </article>
-          <article class="project-row">
-
+          <article class="project-row relative grid items-center">
             <div class="project-name contents">
               <img
                 class="project-thumb"
@@ -217,15 +256,24 @@
                 alt=""
               />
               <div class="[grid-area:title] self-end">
-                <h3 class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide">Query Coach</h3>
-                <small class="block text-sm !leading-[var(--leading-1-6)] !font-bold tracking-[var(--tracking-0-04-em)]">Interactief leerplatform voor SQL · 2025</small>
+                <h3
+                  class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide"
+                >
+                  Query Coach
+                </h3>
+                <small
+                  class="block text-sm !leading-relaxed !font-bold tracking-wide"
+                  >Interactief leerplatform voor SQL · 2025</small
+                >
               </div>
             </div>
-            <p class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-[var(--size-step-38-ch)] self-start border-0 text-sm !leading-[var(--leading-1-55)] text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere">
+            <p
+              class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-xs self-start border-0 text-sm !leading-normal text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere"
+            >
               Databases leren begrijpen door ze te gebruiken.
             </p>
             <a
-              href="query-coach.html"
+              href="paginas/query-coach.html"
               class="project-button no-underline"
               data-project-index="3"
               aria-label="Bekijk project Query Coach"
@@ -236,8 +284,7 @@
               >
             </a>
           </article>
-          <article class="project-row">
-
+          <article class="project-row relative grid items-center">
             <div class="project-name contents">
               <img
                 class="project-thumb"
@@ -245,15 +292,24 @@
                 alt=""
               />
               <div class="[grid-area:title] self-end">
-                <h3 class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide">EcoRise</h3>
-                <small class="block text-sm !leading-[var(--leading-1-6)] !font-bold tracking-[var(--tracking-0-04-em)]">Strategisch bordspel · 2025</small>
+                <h3
+                  class="!m-0 !mb-2 !text-ticket-title !leading-none max-md:!text-2xl 2xl:!text-ticket-title-wide"
+                >
+                  EcoRise
+                </h3>
+                <small
+                  class="block text-sm !leading-relaxed !font-bold tracking-wide"
+                  >Strategisch bordspel · 2025</small
+                >
               </div>
             </div>
-            <p class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-[var(--size-step-38-ch)] self-start border-0 text-sm !leading-[var(--leading-1-55)] text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere">
+            <p
+              class="project-desc relative z-1 !m-0 !p-0 [grid-area:description] max-w-xs self-start border-0 text-sm !leading-normal text-text-muted max-sm:min-w-0 max-sm:wrap-anywhere"
+            >
               Strategie en duurzaamheid komen samen in een spel.
             </p>
             <a
-              href="ecorise.html"
+              href="paginas/ecorise.html"
               class="project-button no-underline"
               data-project-index="4"
               aria-label="Bekijk project EcoRise"
@@ -268,29 +324,34 @@
       </section>
       <!-- Over mij -->
       <section
-        class="about section relative scroll-mt-16 overflow-clip px-6 py-4 md:scroll-mt-18 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
+        class="relative scroll-mt-4 overflow-clip px-6 py-4 md:scroll-mt-6 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
         id="over"
       >
         <img
-          class="section-flower flower-daisy"
-          src="img/bloem-madelief.png"
+          class="section-flower flower-daisy max-md:hidden"
+          src="img/bloemen/bloem-madelief.png"
           alt=""
           aria-hidden="true"
           loading="lazy"
         />
-        <div class="section-heading mb-10 md:mb-16 block">
-          <div><h2 class="!mt-6 !mb-0 text-section-title leading-none tracking-tight">Meer dan code alleen</h2></div>
-          <p class="m-0 mt-4 text-base leading-relaxed text-text-muted">Nieuwsgierigheid stopt niet wanneer de laptop dichtgaat.</p>
+        <div class="mb-4 block md:mb-6">
+          <div>
+            <h2
+              class="!mt-6 !mb-0 text-section-title leading-none tracking-tight"
+            >
+              Meer dan code alleen
+            </h2>
+          </div>
+          <p class="m-0 mt-4 text-base leading-relaxed text-text-muted">
+            Nieuwsgierigheid stopt niet wanneer de laptop dichtgaat.
+          </p>
         </div>
-        <div
-          class="about-design-preview grid grid-cols-24 gap-6 max-xl:grid-cols-1"
-          data-design="program"
-        >
+        <div class="grid grid-cols-24 gap-6 max-xl:grid-cols-1">
           <article
-            class="about-design-card about-design-card-me grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[repeating-linear-gradient(45deg,transparent_0,transparent_var(--size-step-3),color-mix(in_srgb,var(--text)_var(--ratio-step-2-percent),transparent)_calc(var(--spacing)*1))] max-xl:col-auto max-md:grid-cols-1 col-span-10 grid-cols-[minmax(0,var(--ratio-step-38-percent))_minmax(0,1fr)]"
+            class="grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[image:var(--paper-texture)] max-xl:col-auto max-md:grid-cols-1 col-span-10 grid-cols-[minmax(0,var(--ratio-step-38-percent))_minmax(0,1fr)]"
           >
             <figure
-              class="m-0 overflow-hidden h-full min-h-0 max-md:w-full max-md:h-auto max-md:aspect-3/2 max-md:aspect-auto"
+              class="m-0 overflow-hidden h-full min-h-0 max-md:w-full max-md:h-auto max-md:aspect-auto"
             >
               <img
                 class="block w-full h-full object-cover max-md:h-auto"
@@ -299,17 +360,15 @@
                 loading="lazy"
               />
             </figure>
-            <div class="about-design-copy p-6 max-md:p-4">
+            <div class="p-6 max-md:p-4">
               <span
-                class="about-design-label inline-block border-b-2 border-program-label pb-2 text-xs font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
+                class="inline-block border-b-2 border-program-label pb-2 text-sm leading-4 font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
                 >Even voorstellen</span
               >
-              <h3 class="!my-2 text-about-title leading-[var(--leading-1-15)]">
+              <h3 class="!my-2 text-about-title leading-tight">
                 Hallo, ik ben Amélie.
               </h3>
-              <p
-                class="m-0 text-sm leading-[var(--leading-1-5)] text-text-muted"
-              >
+              <p class="m-0 text-sm leading-normal text-text-muted">
                 Ik ben geboren in 2006 en studeer Toegepaste Informatica, met
                 als specialisatie Application Development. Ik combineer graag
                 creativiteit en technologie en hou ervan om nieuwe dingen te
@@ -318,7 +377,7 @@
             </div>
           </article>
           <article
-            class="about-design-card about-design-card-it grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[repeating-linear-gradient(45deg,transparent_0,transparent_var(--size-step-3),color-mix(in_srgb,var(--text)_var(--ratio-step-2-percent),transparent)_calc(var(--spacing)*1))] max-xl:col-auto max-md:grid-cols-1 col-span-14 grid-cols-[minmax(0,var(--ratio-step-48-percent))_minmax(0,1fr)] max-xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--ratio-step-48-percent))]"
+            class="grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[image:var(--paper-texture)] max-xl:col-auto max-md:grid-cols-1 col-span-14 grid-cols-[minmax(0,var(--ratio-step-48-percent))_minmax(0,1fr)] max-xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--ratio-step-48-percent))]"
           >
             <figure
               class="m-0 overflow-hidden h-full min-h-0 max-md:w-full max-md:h-auto max-md:aspect-3/2 min-w-0 max-xl:order-2 max-md:order-0 max-md:justify-self-end"
@@ -330,17 +389,15 @@
                 loading="lazy"
               />
             </figure>
-            <div class="about-design-copy p-6 max-md:p-4">
+            <div class="p-6 max-md:p-4">
               <span
-                class="about-design-label inline-block border-b-2 border-program-label pb-2 text-xs font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
+                class="inline-block border-b-2 border-program-label pb-2 text-sm leading-4 font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
                 >Waarom IT?</span
               >
-              <h3 class="!my-2 text-about-title leading-[var(--leading-1-15)]">
+              <h3 class="!my-2 text-about-title leading-tight">
                 Waarom ik voor IT koos.
               </h3>
-              <p
-                class="m-0 text-sm leading-[var(--leading-1-5)] text-text-muted"
-              >
+              <p class="m-0 text-sm leading-normal text-text-muted">
                 Bij CoderDojo maakte ik al vroeg kennis met programmeren.
                 Tijdens mijn middelbare opleiding Accountancy &amp; IT ontdekte
                 ik met C# hoe graag ik programmeer. Technologie laat me
@@ -349,10 +406,10 @@
             </div>
           </article>
           <article
-            class="about-design-card about-design-card-circus grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[repeating-linear-gradient(45deg,transparent_0,transparent_var(--size-step-3),color-mix(in_srgb,var(--text)_var(--ratio-step-2-percent),transparent)_calc(var(--spacing)*1))] max-xl:col-auto max-md:grid-cols-1 col-span-15 grid-cols-[minmax(0,var(--ratio-step-38-percent))_minmax(0,1fr)]"
+            class="grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[image:var(--paper-texture)] max-xl:col-auto max-md:grid-cols-1 col-span-15 grid-cols-[minmax(0,var(--ratio-step-38-percent))_minmax(0,1fr)]"
           >
             <figure
-              class="m-0 overflow-hidden h-full min-h-0 max-md:w-full max-md:h-auto max-md:aspect-3/2 max-md:aspect-4/3"
+              class="m-0 overflow-hidden h-full min-h-0 max-md:w-full max-md:h-auto max-md:aspect-4/3"
             >
               <img
                 class="block w-full h-full object-cover"
@@ -361,17 +418,15 @@
                 loading="lazy"
               />
             </figure>
-            <div class="about-design-copy p-6 max-md:p-4">
+            <div class="p-6 max-md:p-4">
               <span
-                class="about-design-label inline-block border-b-2 border-program-label pb-2 text-xs font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
+                class="inline-block border-b-2 border-program-label pb-2 text-sm leading-4 font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
                 >Circus</span
               >
-              <h3 class="!my-2 text-about-title leading-[var(--leading-1-15)]">
+              <h3 class="!my-2 text-about-title leading-tight">
                 Balans, lef en plezier.
               </h3>
-              <p
-                class="m-0 text-sm leading-[var(--leading-1-5)] text-text-muted"
-              >
+              <p class="m-0 text-sm leading-normal text-text-muted">
                 Ik doe al circus sinds 2013. Mijn grootste passie ligt bij het
                 eenwieleren: ik volg momenteel les voor gevorderden en speel
                 eenwielerbasket. Sinds dit schooljaar geef ik zelf ook
@@ -386,7 +441,7 @@
             </div>
           </article>
           <article
-            class="about-design-card about-design-card-hiking grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[repeating-linear-gradient(45deg,transparent_0,transparent_var(--size-step-3),color-mix(in_srgb,var(--text)_var(--ratio-step-2-percent),transparent)_calc(var(--spacing)*1))] max-xl:col-auto max-md:grid-cols-1 col-span-9 grid-cols-[minmax(0,var(--ratio-step-48-percent))_minmax(0,1fr)] max-xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--ratio-step-48-percent))]"
+            class="grid min-w-0 overflow-hidden border-solid border border-program-border rounded-program-card bg-surface bg-[image:var(--paper-texture)] max-xl:col-auto max-md:grid-cols-1 col-span-9 grid-cols-[minmax(0,var(--ratio-step-48-percent))_minmax(0,1fr)] max-xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--ratio-step-48-percent))]"
           >
             <figure
               class="m-0 overflow-hidden h-full min-h-0 max-md:w-full max-md:h-auto max-md:aspect-3/2 min-w-0 max-xl:order-2 max-md:order-0 max-md:justify-self-end"
@@ -398,17 +453,15 @@
                 loading="lazy"
               />
             </figure>
-            <div class="about-design-copy p-6 max-md:p-4">
+            <div class="p-6 max-md:p-4">
               <span
-                class="about-design-label inline-block border-b-2 border-program-label pb-2 text-xs font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
+                class="inline-block border-b-2 border-program-label pb-2 text-sm leading-4 font-bold tracking-[var(--tracking-0-12-em)] uppercase text-program-label"
                 >Wandelen</span
               >
-              <h3 class="!my-2 text-about-title leading-[var(--leading-1-15)]">
+              <h3 class="!my-2 text-about-title leading-tight">
                 Graag op pad.
               </h3>
-              <p
-                class="m-0 text-sm leading-[var(--leading-1-5)] text-text-muted"
-              >
+              <p class="m-0 text-sm leading-normal text-text-muted">
                 Ik wandel graag in de natuur en in de bergen. Zo blijf ik
                 actief, ontdek ik nieuwe plekken en kan ik ontspannen. Ik
                 probeer graag nieuwe routes en zoek af en toe extra uitdaging.
@@ -419,28 +472,36 @@
       </section>
       <!-- Skills -->
       <section
-        class="skills section relative scroll-mt-16 px-6 py-4 md:scroll-mt-18 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
+        class="relative scroll-mt-4 px-6 py-4 md:mb-6 md:scroll-mt-6 md:px-12 md:py-6 md:pb-0 lg:px-20 xl:px-28 2xl:px-36"
         id="skills"
       >
         <img
           class="section-flower flower-lavender flower-left"
-          src="img/bloem-lavendel.png"
+          src="img/bloemen/bloem-lavendel.png"
           alt=""
           aria-hidden="true"
           loading="lazy"
         />
-        <div class="section-heading mb-10 md:mb-16 md:flex md:items-end md:justify-between md:gap-12">
-          <div><h2 class="!mt-6 !mb-0 text-section-title leading-none tracking-tight">Wat ik meebreng.</h2></div>
-          <p class="m-0 mt-6 text-base leading-relaxed text-text-muted md:mt-0 md:mb-2 md:max-w-96">Een verzameling bouwstenen voor ideeën die werken.</p>
+        <div class="mb-4 block md:mb-6">
+          <div>
+            <h2
+              class="!mt-6 !mb-0 text-section-title leading-none tracking-tight"
+            >
+              Wat ik meebreng.
+            </h2>
+          </div>
+          <p class="m-0 mt-4 text-base leading-relaxed text-text-muted">
+            Een verzameling bouwstenen voor ideeën die werken.
+          </p>
         </div>
         <div
-          class="skills-flowers relative overflow-visible max-md:pb-6 [&[hidden]]:hidden"
+          class="skills-flowers relative overflow-visible [&[hidden]]:hidden"
         >
           <p class="flowers-intro relative z-1 m-0 mb-6 text-text">
             Kies een categorie en ontdek waar ik mijn vaardigheden gebruik.
           </p>
           <div
-            class="flowers-categories relative z-1 mb-8 flex flowers-category-width flex-wrap gap-2 max-md:w-full"
+            class="flowers-categories relative z-1 mb-8 flex w-full flex-wrap gap-2 md:w-7/12 md:pr-5"
             role="group"
             aria-label="Kies een categorie"
           >
@@ -470,21 +531,23 @@
             </button>
           </div>
           <div
-            class="flowers-layout relative z-1 grid flowers-layout-grid items-start gap-8 pb-6 max-md:grid-cols-1 max-md:gap-6"
+            class="flowers-layout relative z-1 mb-4 grid grid-cols-1 items-start gap-6 md:mb-0 md:grid-cols-12 md:gap-8"
           >
             <div
-              class="flowers-items flex flex-wrap content-start gap-3"
+              class="flowers-items flex flex-wrap content-start gap-3 md:col-span-7"
               aria-label="Technologieën"
             ></div>
             <div
-              class="flowers-detail relative min-h-30 -mt-14 px-8 pt-8 pb-28 border border-solid border-border rounded-2xl bg-surface text-text shadow-[0_calc(var(--spacing)*1)_calc(var(--spacing)*3)_var(--color-text-opacity-8-6)] after:content-[''] after:absolute after:-right-3 after:-bottom-2 after:w-36 after:h-28 after:bg-[url('img/bloemenhoek-intro.png')] after:bg-right-bottom after:bg-contain after:bg-no-repeat after:pointer-events-none [&_strong]:text-xl [&_strong]:text-brand [&_p]:m-0 [&_p]:!mt-2 [&_p]:leading-[var(--leading-1-6)] max-md:hidden"
+              class="flowers-detail md:col-span-5 bg-[image:var(--paper-texture)] relative min-h-30 -mt-14 px-8 pt-8 pb-28 border border-solid border-border rounded-2xl bg-surface text-text shadow-[0_calc(var(--spacing)*1)_calc(var(--spacing)*3)_var(--color-text-opacity-8-6)] after:content-[''] after:absolute after:-right-3 after:-bottom-2 after:w-36 after:h-28 after:bg-[url('../img/bloemen/bloemenhoek-intro.png')] after:bg-right-bottom after:bg-contain after:bg-no-repeat after:pointer-events-none [&_strong]:text-xl [&_strong]:text-brand [&_p]:m-0 [&_p]:!mt-2 [&_p]:leading-relaxed max-md:hidden"
               aria-live="polite"
             >
               Kies een vaardigheid om meer te lezen.
             </div>
           </div>
           <noscript
-            ><div class="skills-fallback [&_dl]:mb-6 [&_dt]:mt-4 [&_dt]:font-bold [&_dd]:ml-0">
+            ><div
+              class="skills-fallback [&_dl]:mb-6 [&_dt]:mt-4 [&_dt]:font-bold [&_dd]:ml-0"
+            >
               <h3>Technologieën</h3>
               <dl>
                 <dt>PHP</dt>
@@ -521,7 +584,7 @@
               </dl>
               <h3>Tools</h3>
               <dl>
-                <dt>Git</dt>
+                <dt>GitHub</dt>
                 <dd>
                   Gebruikt voor versiebeheer bij verschillende projecten,
                   waaronder Feest op Tafel, Query Coach en EcoRise.
@@ -583,7 +646,9 @@
               data-description="Gebruikt voor Feest op Tafel en ClubKompas, onder meer voor de serverkant van de toepassingen."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/php"
                   alt=""
@@ -601,7 +666,9 @@
               data-description="Gebruikt voor ClubKompas, het platform dat ik individueel ontwikkelde."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/laravel"
                   alt=""
@@ -619,8 +686,10 @@
               data-description="Gebruikt voor interactieve componenten in ClubKompas."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
-                ><img src="img/livewire.png" alt="" /></span
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
+                ><img src="img/logos/livewire.png" alt="" /></span
               ><span>Livewire</span>
             </button>
             <button
@@ -630,7 +699,9 @@
               data-description="Gebruikt voor interacties in Feest op Tafel, ClubKompas, Query Coach en EcoRise."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/javascript"
                   alt=""
@@ -648,7 +719,9 @@
               data-description="Gebruikt voor de opbouw van Query Coach en EcoRise."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/html5"
                   alt=""
@@ -666,9 +739,11 @@
               data-description="Gebruikt voor de vormgeving van Query Coach en EcoRise."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
-                  src="https://cdn.simpleicons.org/css"
+                  src="img/svg/css.svg"
                   alt=""
                   onerror="
                     this.hidden = true;
@@ -684,7 +759,9 @@
               data-description="Gebruikt voor de vormgeving van ClubKompas en Feest op Tafel."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/tailwindcss"
                   alt=""
@@ -702,7 +779,9 @@
               data-description="Gebruikt voor de database en oefeningen van Query Coach."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/postgresql"
                   alt=""
@@ -720,7 +799,9 @@
               data-description="Gebruikt als database bij Feest op Tafel en ClubKompas."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/mysql"
                   alt=""
@@ -736,20 +817,22 @@
             <button
               type="button"
               class="flower-skill ds-skill-button"
-              data-flower-item="Git"
+              data-flower-item="GitHub"
               data-description="Gebruikt voor versiebeheer bij verschillende projecten, waaronder Feest op Tafel, Query Coach en EcoRise."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
-                  src="https://cdn.simpleicons.org/git"
+                  src="img/svg/github-contact.svg"
                   alt=""
                   onerror="
                     this.hidden = true;
                     this.nextElementSibling.hidden = false;
                   "
                 /><span hidden>G</span></span
-              ><span>Git</span>
+              ><span>GitHub</span>
             </button>
             <button
               type="button"
@@ -758,7 +841,9 @@
               data-description="Gebruikt voor het interactieve prototype van Chez Natalie."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/figma"
                   alt=""
@@ -776,7 +861,9 @@
               data-description="Gebruikt als projecttool bij Feest op Tafel."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/jira"
                   alt=""
@@ -794,7 +881,9 @@
               data-description="Gebruikt tijdens Feest op Tafel en Chez Natalie."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/clockify"
                   alt=""
@@ -812,8 +901,10 @@
               data-description="Gebruikt voor de UML-modellen van Chez Natalie."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
-                ><img src="img/staruml.png" alt="" /></span
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
+                ><img src="img/logos/staruml.png" alt="" /></span
               ><span>StarUML</span>
             </button>
             <button
@@ -823,7 +914,9 @@
               data-description="Gebruikt als databasetool bij Query Coach."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/neon"
                   alt=""
@@ -841,8 +934,10 @@
               data-description="Gebruikt tijdens het uitwerken van Query Coach."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
-                ><img src="img/adobe-illustrator.png" alt="" /></span
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
+                ><img src="img/logos/adobe-illustrator.png" alt="" /></span
               ><span>Adobe Illustrator</span>
             </button>
             <button
@@ -852,8 +947,10 @@
               data-description="Gebruikt bij de ontwikkeling van EcoRise."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
-                ><img src="img/vs-code.png" alt="" /></span
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
+                ><img src="img/logos/vs-code.png" alt="" /></span
               ><span>VS Code</span>
             </button>
             <button
@@ -863,7 +960,9 @@
               data-description="Gebruikt voor betalingen bij Feest op Tafel."
               aria-pressed="false"
             >
-              <span class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand" aria-hidden="true"
+              <span
+                class="notebook-logo inline-flex h-6.5 min-w-6.5 items-center justify-center text-xs font-bold text-brand"
+                aria-hidden="true"
                 ><img
                   src="https://cdn.simpleicons.org/stripe"
                   alt=""
@@ -929,21 +1028,29 @@
       </section>
       <!-- Parcours -->
       <section
-        class="timeline-section section relative scroll-mt-16 px-6 py-4 md:scroll-mt-18 md:px-12 md:py-6 lg:px-20 xl:px-28 2xl:px-36"
+        class="relative my-4 scroll-mt-16 px-6 py-4 md:my-6 md:scroll-mt-18 md:px-12 md:py-6 md:pt-0 lg:px-20 xl:px-28 2xl:px-36"
         id="parcours"
       >
         <img
           class="section-flower flower-daisy"
-          src="img/bloem-madelief.png"
+          src="img/bloemen/bloem-madelief.png"
           alt=""
           aria-hidden="true"
           loading="lazy"
         />
-        <div class="section-heading mb-10 md:mb-16 md:flex md:items-end md:justify-between md:gap-12">
-          <div><h2 class="!mt-6 !mb-0 text-section-title leading-none tracking-tight">De weg hiernaartoe.</h2></div>
+        <div
+          class="mb-4 md:mb-6 md:flex md:items-end md:justify-between md:gap-12"
+        >
+          <div>
+            <h2
+              class="!mt-6 !mb-0 text-section-title leading-none tracking-tight md:!mt-0"
+            >
+              De weg hiernaartoe.
+            </h2>
+          </div>
         </div>
         <div
-          class="parcours-switch flex gap-3 mb-12 max-md:mb-8"
+          class="parcours-switch flex gap-3 mb-4 md:mb-6 max-md:mb-8"
           role="group"
           aria-label="Kies opleiding of ervaring"
         >
@@ -964,9 +1071,7 @@
             Ervaring
           </button>
         </div>
-        <div
-          class="timeline relative pl-[var(--space-timeline-indent)] [--timeline-indent:var(--space-timeline-indent)] max-md:pl-[var(--space-timeline-indent-compact)] max-md:[--timeline-indent:var(--space-timeline-indent-compact)]"
-        >
+        <div class="timeline relative pl-8 md:pl-14">
           <div
             class="timeline-line absolute left-0 top-2.5 bottom-0 w-0.5 bg-border"
           >
@@ -975,18 +1080,22 @@
             ></div>
           </div>
           <article
-            class="timeline-item relative grid grid-cols-1 gap-3 pb-16 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-[var(--leading-1-7)] [&_p]:text-text-muted"
+            data-timeline-category="education"
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-8 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-text-muted"
           >
             <span
-              class="timeline-dot absolute left-[calc(var(--size-step-1)-var(--timeline-indent))] top-1.25 size-3.5 -translate-x-1/2 border-2 border-solid border-accent bg-[var(--bg)] rounded-full"
+              class="absolute -left-8 top-1.25 ml-px size-3.5 -translate-x-1/2 rounded-full border-2 border-solid border-accent bg-page md:-left-14"
             ></span>
             <div
-              class="timeline-date text-[length:var(--font-size-timeline-date)] tracking-widest text-accent font-bold lg:col-1"
+              class="text-sm/4.5 tracking-widest text-accent font-bold lg:col-1"
             >
               2024 — 2027
             </div>
             <div class="lg:col-1">
-              <span class="small-label text-sm leading-[normal] font-bold tracking-[var(--tracking-0-18-em)]">OPLEIDING</span>
+              <span
+                class="text-sm leading-tight font-bold tracking-[var(--tracking-0-18-em)]"
+                >OPLEIDING</span
+              >
               <h3
                 class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
               >
@@ -996,18 +1105,62 @@
             </div>
           </article>
           <article
-            class="timeline-item relative grid grid-cols-1 gap-3 pb-16 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-[var(--leading-1-7)] [&_p]:text-text-muted"
+            data-timeline-category="experience"
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-8 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-text-muted"
           >
             <span
-              class="timeline-dot absolute left-[calc(var(--size-step-1)-var(--timeline-indent))] top-1.25 size-3.5 -translate-x-1/2 border-2 border-solid border-accent bg-[var(--bg)] rounded-full"
+              class="absolute -left-8 top-1.25 ml-px size-3.5 -translate-x-1/2 rounded-full border-2 border-solid border-accent bg-page md:-left-14"
             ></span>
             <div
-              class="timeline-date text-[length:var(--font-size-timeline-date)] tracking-widest text-accent font-bold lg:col-1"
+              class="text-sm/4.5 tracking-widest text-accent font-bold lg:col-1"
             >
-              4–14 AUG &amp; 1–12 SEP 2025
+              ZOMER 2026
             </div>
             <div class="lg:col-1">
-              <span class="small-label text-sm leading-[normal] font-bold tracking-[var(--tracking-0-18-em)]">STAD HERENTALS · STUDENTENJOB</span>
+              <span
+                class="text-sm leading-tight font-bold tracking-[var(--tracking-0-18-em)]"
+                >STAD HERENTALS · STUDENTENJOB</span
+              >
+              <h3
+                class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
+              >
+                Administratief- &amp; onthaalmedewerker
+              </h3>
+              <details class="text-sm">
+                <summary
+                  class="cursor-pointer underline underline-offset-4 font-bold text-brand"
+                >
+                  Lees meer
+                </summary>
+                <div class="experience-extra">
+                  <p>
+                    Ik ordende en actualiseerde rijbewijsfiches en controleerde
+                    rijbewijzen en eventuele rijverboden. Ook maakte ik nieuwe
+                    fiches en labels en keek ik bewindvoeringen na. Aan het
+                    onthaal hielp ik burgers met identiteitskaarten,
+                    rijbewijzen, paspoorten en het maken van afspraken.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </article>
+          <article
+            data-timeline-category="experience"
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-8 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-text-muted"
+          >
+            <span
+              class="absolute -left-8 top-1.25 ml-px size-3.5 -translate-x-1/2 rounded-full border-2 border-solid border-accent bg-page md:-left-14"
+            ></span>
+            <div
+              class="text-sm/4.5 tracking-widest text-accent font-bold lg:col-1"
+            >
+              ZOMER 2025
+            </div>
+            <div class="lg:col-1">
+              <span
+                class="text-sm leading-tight font-bold tracking-[var(--tracking-0-18-em)]"
+                >STAD HERENTALS · STUDENTENJOB</span
+              >
               <h3
                 class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
               >
@@ -1032,18 +1185,22 @@
             </div>
           </article>
           <article
-            class="timeline-item relative grid grid-cols-1 gap-3 pb-16 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-[var(--leading-1-7)] [&_p]:text-text-muted"
+            data-timeline-category="experience"
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-8 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-text-muted"
           >
             <span
-              class="timeline-dot absolute left-[calc(var(--size-step-1)-var(--timeline-indent))] top-1.25 size-3.5 -translate-x-1/2 border-2 border-solid border-accent bg-[var(--bg)] rounded-full"
+              class="absolute -left-8 top-1.25 ml-px size-3.5 -translate-x-1/2 rounded-full border-2 border-solid border-accent bg-page md:-left-14"
             ></span>
             <div
-              class="timeline-date text-[length:var(--font-size-timeline-date)] tracking-widest text-accent font-bold lg:col-1"
+              class="text-sm/4.5 tracking-widest text-accent font-bold lg:col-1"
             >
-              1–31 AUG 2024
+              ZOMER 2024
             </div>
             <div class="lg:col-1">
-              <span class="small-label text-sm leading-[normal] font-bold tracking-[var(--tracking-0-18-em)]">STAD HERENTALS · STUDENTENJOB</span>
+              <span
+                class="text-sm leading-tight font-bold tracking-[var(--tracking-0-18-em)]"
+                >STAD HERENTALS · STUDENTENJOB</span
+              >
               <h3
                 class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
               >
@@ -1067,18 +1224,22 @@
             </div>
           </article>
           <article
-            class="timeline-item relative grid grid-cols-1 gap-3 pb-16 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-[var(--leading-1-7)] [&_p]:text-text-muted"
+            data-timeline-category="experience"
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-8 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-text-muted"
           >
             <span
-              class="timeline-dot absolute left-[calc(var(--size-step-1)-var(--timeline-indent))] top-1.25 size-3.5 -translate-x-1/2 border-2 border-solid border-accent bg-[var(--bg)] rounded-full"
+              class="absolute -left-8 top-1.25 ml-px size-3.5 -translate-x-1/2 rounded-full border-2 border-solid border-accent bg-page md:-left-14"
             ></span>
             <div
-              class="timeline-date text-[length:var(--font-size-timeline-date)] tracking-widest text-accent font-bold lg:col-1"
+              class="text-sm/4.5 tracking-widest text-accent font-bold lg:col-1"
             >
-              18 JUL–5 AUG 2022 &amp; 17 JUL–4 AUG 2023
+              ZOMER 2023 &amp; 2022
             </div>
             <div class="lg:col-1">
-              <span class="small-label text-sm leading-[normal] font-bold tracking-[var(--tracking-0-18-em)]">STAD HERENTALS · STUDENTENJOB</span>
+              <span
+                class="text-sm leading-tight font-bold tracking-[var(--tracking-0-18-em)]"
+                >STAD HERENTALS · STUDENTENJOB</span
+              >
               <h3
                 class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
               >
@@ -1101,18 +1262,22 @@
             </div>
           </article>
           <article
-            class="timeline-item relative grid grid-cols-1 gap-3 pb-16 last:pb-0 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-[var(--leading-1-7)] [&_p]:text-text-muted"
+            data-timeline-category="education"
+            class="timeline-item relative grid grid-cols-1 gap-3 pb-8 timeline-grid lg:gap-x-12 [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-text-muted"
           >
             <span
-              class="timeline-dot absolute left-[calc(var(--size-step-1)-var(--timeline-indent))] top-1.25 size-3.5 -translate-x-1/2 border-2 border-solid border-accent bg-[var(--bg)] rounded-full"
+              class="absolute -left-8 top-1.25 ml-px size-3.5 -translate-x-1/2 rounded-full border-2 border-solid border-accent bg-page md:-left-14"
             ></span>
             <div
-              class="timeline-date text-[length:var(--font-size-timeline-date)] tracking-widest text-accent font-bold lg:col-1"
+              class="text-sm/4.5 tracking-widest text-accent font-bold lg:col-1"
             >
               2018 — 2024
             </div>
             <div class="lg:col-1">
-              <span class="small-label text-sm leading-[normal] font-bold tracking-[var(--tracking-0-18-em)]">OPLEIDING</span>
+              <span
+                class="text-sm leading-tight font-bold tracking-[var(--tracking-0-18-em)]"
+                >OPLEIDING</span
+              >
               <h3
                 class="!mt-3 mb-2 text-[length:var(--font-size-timeline-title)]"
               >
@@ -1150,7 +1315,7 @@
               class="w-full max-w-4xl px-2 pb-32 pt-8 text-center sm:px-6 md:px-8 md:pb-30 md:pt-14"
             >
               <p
-                class="text-contact-kicker font-bold leading-[var(--leading-1-75)] tracking-[var(--tracking-contact-kicker)] text-brand"
+                class="text-contact-kicker font-bold leading-relaxed tracking-[var(--tracking-contact-kicker)] text-brand"
               >
                 EEN NIEUW AVONTUUR BEGINT HIER
               </p>
@@ -1163,20 +1328,20 @@
                 <em class="font-normal italic text-brand"> hallo? </em>
               </h2>
 
-              <p class="leading-[var(--leading-1-75)] text-dark-border">
+              <p class="leading-relaxed text-xl text-dark-border">
                 Ik maak graag kennis met je.
               </p>
 
               <!-- Directe contactgegevens -->
               <div
-                class="mx-auto my-4 flex flex-col flex-wrap items-center justify-center gap-2 md:mb-4 md:mt-6 md:flex-row [&>a]:inline-flex [&>button]:inline-flex [&>a]:max-w-full [&>button]:max-w-full [&>a]:items-center [&>button]:items-center [&>a]:justify-center [&>button]:justify-center [&>a]:gap-2 [&>button]:gap-2 [&>a]:rounded-xl [&>button]:rounded-xl [&>a]:border [&>button]:border [&>a]:border-border [&>button]:border-border [&>a]:bg-contact-surface [&>button]:bg-contact-surface [&>a]:px-4 [&>button]:px-4 [&>a]:py-3 [&>button]:py-3 [&>a]:text-contact-control [&>button]:text-contact-control md:[&>a]:text-sm md:[&>button]:text-sm [&>a]:no-underline [&_img]:size-5 [&_img]:shrink-0 [&>a:hover]:bg-[var(--color-surface)] [&>button:hover]:bg-[var(--color-surface)] [&>a]:transition-all [&>button]:transition-all [&>a]:duration-200 [&>button]:duration-200 [&>a:hover]:-translate-y-1 [&>button:hover]:-translate-y-1 motion-reduce:[&>a]:transform-none motion-reduce:[&>button]:transform-none"
+                class="mx-auto my-4 flex flex-col flex-wrap items-center justify-center gap-2 md:mb-4 md:mt-6 md:flex-row *:inline-flex *:max-w-full *:items-center *:justify-center *:gap-2 *:rounded-xl *:border *:border-border *:bg-contact-surface *:px-4 *:py-3 *:text-contact-control md:*:text-sm [&>a]:no-underline [&_img]:size-5 [&_img]:shrink-0 *:transition-all *:duration-200 *:hover:-translate-y-1 *:hover:bg-surface motion-reduce:*:transform-none"
               >
                 <a
                   href="mailto:amelie.hermans6@gmail.com"
                   class="min-w-0 max-sm:!px-2 max-sm:!text-sm"
                 >
-                  <img src="img/heroicons-envelope-solid.svg" alt="" />
-                  <span class="min-w-0 break-all"
+                  <img src="img/svg/heroicons-envelope-solid.svg" alt="" />
+                  <span class="min-w-0 break-all max-sm:wrap-anywhere"
                     >amelie.hermans6@gmail.com</span
                   >
                 </a>
@@ -1186,7 +1351,7 @@
                   class="contact-phone-trigger cursor-pointer"
                   aria-label="Kopieer telefoonnummer +32 468 59 01 55"
                 >
-                  <img src="img/heroicons-phone-solid.svg" alt="" />
+                  <img src="img/svg/heroicons-phone-solid.svg" alt="" />
                   <span>+32 468 59 01 55</span>
                 </button>
               </div>
@@ -1199,7 +1364,7 @@
               <!-- Sociale media -->
               <div
                 aria-label="Contactmogelijkheden"
-                class="mx-auto flex flex-wrap justify-center gap-3 [&_a]:inline-flex [&_a]:size-12 [&_a]:items-center [&_a]:justify-center [&_a]:rounded-xl [&_a]:border [&_a]:border-text-opacity-25-1 [&_a]:bg-contact-surface [&_a]:text-text [&_a]:transition-all [&_a]:duration-200 [&_a:hover]:-translate-y-1 [&_a:hover]:bg-[var(--color-surface)] [&_a:focus-visible]:-translate-y-1 [&_a:focus-visible]:bg-[var(--color-surface)] motion-reduce:[&_a]:transition-none motion-reduce:[&_a]:transform-none [&_img]:size-6"
+                class="mx-auto flex flex-wrap justify-center gap-3 [&_a]:inline-flex [&_a]:size-12 [&_a]:items-center [&_a]:justify-center [&_a]:rounded-xl [&_a]:border [&_a]:border-text-opacity-25-1 [&_a]:bg-contact-surface [&_a]:text-text [&_a]:transition-all [&_a]:duration-200 [&_a:hover]:-translate-y-1 [&_a:hover]:bg-surface [&_a:focus-visible]:-translate-y-1 [&_a:focus-visible]:bg-surface motion-reduce:[&_a]:transition-none motion-reduce:[&_a]:transform-none [&_img]:size-6"
               >
                 <!-- LinkedIn -->
                 <a
@@ -1208,7 +1373,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <img src="img/linkedin-contact.svg" alt="" />
+                  <img src="img/svg/linkedin-contact.svg" alt="" />
                 </a>
 
                 <!-- Instagram -->
@@ -1218,7 +1383,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <img src="img/instagram-contact.svg" alt="" />
+                  <img src="img/svg/instagram-contact.svg" alt="" />
                 </a>
 
                 <!-- GitHub -->
@@ -1228,7 +1393,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <img src="img/github-contact.svg" alt="" />
+                  <img src="img/svg/github-contact.svg" alt="" />
                 </a>
               </div>
             </div>
@@ -1243,27 +1408,43 @@
       </footer>
     </main>
     <!-- Dialog voor uitleg over vaardigheden -->
-    <dialog class="flower-dialog !fixed overflow-auto !max-w-[min(var(--size-step-400),calc(var(--size-step-100-vw)-calc(var(--spacing)*12)))] !max-h-[calc(var(--size-step-100-dvh)-calc(var(--spacing)*12))] !rounded-2xl !border-0 !pt-12 !pr-22 !pb-8 !pl-8 !text-text shadow-[0_calc(var(--spacing)*4)_calc(var(--spacing)*10)_var(--color-text-opacity-25-1)]" aria-labelledby="flower-dialog-title">
+    <dialog
+      class="flower-dialog !fixed overflow-auto !max-w-(--width-skill-dialog) !max-h-[calc(var(--size-step-100-dvh)-calc(var(--spacing)*12))] !rounded-2xl !border-0 !pt-12 !pr-22 !pb-8 !pl-8 !text-text shadow-[0_calc(var(--spacing)*4)_calc(var(--spacing)*10)_var(--color-text-opacity-25-1)]"
+      aria-labelledby="flower-dialog-title"
+    >
       <button
         type="button"
-        class="flower-dialog-close absolute top-2 right-3 size-10 rounded-full border-0 bg-transparent text-text !text-[length:var(--font-size-28)]"
+        class="flower-dialog-close absolute top-2 right-3 size-10 rounded-full border-0 bg-transparent text-text !text-dialog-close"
         aria-label="Sluit uitleg"
       >
         ×
       </button>
-      <h3 id="flower-dialog-title" class="relative !mt-0 !mr-10 !mb-2 !ml-0 !text-2xl !leading-[normal]"></h3>
-      <p class="relative m-0 leading-[var(--leading-1-6)]"></p>
+      <h3
+        id="flower-dialog-title"
+        class="relative !mt-0 !mr-10 !mb-2 !ml-0 !text-2xl !leading-tight"
+      ></h3>
+      <p class="relative m-0 leading-relaxed"></p>
     </dialog>
     <!-- Dialog voor uitleg over telefoonnummer -->
-    <span class="sr-only contact-phone-announcement" role="status" aria-live="polite"></span>
+    <span
+      class="sr-only contact-phone-announcement"
+      role="status"
+      aria-live="polite"
+    ></span>
     <div class="contact-phone-status" hidden>
       <div class="contact-phone-content min-w-0">
         <span class="contact-phone-message"></span>
-        <input class="contact-phone-fallback" aria-label="Telefoonnummer om zelf te kopiëren" value="+32 468 59 01 55" readonly hidden />
+        <input
+          class="contact-phone-fallback"
+          aria-label="Telefoonnummer om zelf te kopiëren"
+          value="+32 468 59 01 55"
+          readonly
+          hidden
+        />
       </div>
       <button
         type="button"
-        class="contact-phone-dismiss"
+        class="contact-phone-dismiss size-10 flex-none cursor-pointer rounded-lg border-0 bg-transparent !p-0 !text-2xl text-text hover:bg-page"
         aria-label="Sluit melding"
       >
         ×
